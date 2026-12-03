@@ -245,6 +245,7 @@ button {
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .brand-mark {
@@ -273,6 +274,7 @@ button {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
