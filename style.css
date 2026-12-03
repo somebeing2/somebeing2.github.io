@@ -317,6 +317,7 @@ button {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
