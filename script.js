@@ -1,35 +1,9 @@
 (() => {
-  const body = document.body;
-  const themeToggle = document.getElementById('themeToggle');
   const menuToggle = document.getElementById('menuToggle');
   const nav = document.getElementById('nav');
   const main = document.getElementById('main-content');
 
-  if (!themeToggle || !menuToggle || !nav) return;
-
-  const setThemeLabel = () => {
-    const lightActive = body.classList.contains('light');
-    themeToggle.textContent = lightActive ? 'Dark' : 'Light';
-    themeToggle.setAttribute('aria-label', lightActive ? 'Switch to dark theme' : 'Switch to light theme');
-    themeToggle.setAttribute('aria-pressed', String(lightActive));
-  };
-
-  try {
-    if (window.localStorage.getItem('kj-theme') === 'light') body.classList.add('light');
-  } catch (_) {
-    // The site remains usable when storage is unavailable.
-  }
-  setThemeLabel();
-
-  themeToggle.addEventListener('click', () => {
-    body.classList.toggle('light');
-    try {
-      window.localStorage.setItem('kj-theme', body.classList.contains('light') ? 'light' : 'dark');
-    } catch (_) {
-      // Theme still changes for the current page when storage is unavailable.
-    }
-    setThemeLabel();
-  });
+  if (!menuToggle || !nav) return;
 
   const setMenuOpen = (open) => {
     nav.classList.toggle('open', open);
