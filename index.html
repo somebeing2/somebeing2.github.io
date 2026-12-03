@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1020">
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="description" content="Kevin Joseph is an MBA candidate in Business Analytics with completed postgraduate training in Data Science and Artificial Intelligence. Portfolio projects span applied AI, data analytics, financial retrieval, browser-native development, merchant analytics, and risk review.">
   <title>Kevin Joseph | Business, Data and Technology</title>
   <link rel="canonical" href="https://somebeing2.github.io/">
@@ -13,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261031a">
+  <link rel="stylesheet" href="style.css?v=20261203a">
   <meta property="og:title" content="Kevin Joseph | Business, Data and Technology">
   <meta property="og:description" content="Portfolio of Kevin Joseph, focused on Data Science, Business Analytics, Applied AI, and practical data products.">
   <meta property="og:url" content="https://somebeing2.github.io/">
@@ -76,7 +77,7 @@
           </div>
           <div class="hero-meta">
             <div><span class="meta-label">CURRENTLY</span><span>MBA, Business Analytics, CHRIST University</span></div>
-            <div><span class="meta-label">FOCUS</span><span>Data Science, Applied AI, Business Analytics, Finance and Marketing</span></div>
+            <div><span class="meta-label">FOCUS</span><span>Data Science, Applied AI, Data Engineering, Business Analytics, Finance and Marketing</span></div>
           </div>
         </div>
         <div class="hero-visual" role="img" aria-label="Abstract data visualization in navy, teal and blue">
@@ -90,15 +91,15 @@
       </section>
 
       <section class="proof-strip" aria-label="Portfolio metrics">
-        <div><span class="proof-number">4</span><span class="proof-caption">Featured projects</span></div>
-<div><span class="proof-number">21+</span><span class="proof-caption">Competition Podium Finishes</span></div>
+        <div><span class="proof-number">4 + 1</span><span class="proof-caption">Personal projects + internship POC</span></div>
+<div><span class="proof-number">21</span><span class="proof-caption">Top-3 finishes and 57 finalist positions</span></div>
       </section>
   <p class="fine-print proof-note">Portfolio highlights reflect documented projects and competition results.</p>
 
       <section class="section work-section" id="work" aria-labelledby="work-title">
         <div class="section-heading">
           <div><span class="eyebrow">SELECTED WORK / 01</span><h2 id="work-title">Projects with a purpose.</h2></div>
-          <p>One applied AI proof of concept, followed by four projects across financial research, browser-native development, merchant analytics, and risk governance.</p>
+          <p>One applied AI proof of concept from my Federal Bank internship, followed by four personal projects across financial research, browser-native development, merchant analytics, and risk governance.</p>
         </div>
 
         <article class="case-study case-study-featured" id="sql-studio" aria-labelledby="sql-studio-title">
@@ -112,8 +113,8 @@
           </div>
           <div class="case-study-grid sql-summary-grid">
             <section class="case-study-block"><h4>Problem</h4><p>Poorly structured schema information made it time-consuming to identify the tables and columns needed to answer internal business questions with SQL. The proof of concept aimed to reduce this manual effort and improve efficiency for a team with limited capacity.</p></section>
-            <section class="case-study-block"><h4>Approach</h4><p>I built a hybrid retrieval-augmented generation (RAG) natural-language-to-SQL proof of concept from scratch with the Planning MIS team. I applied data engineering and clearer schema context to help the system interpret business questions and generate more accurate SQL.</p></section>
-            <section class="case-study-block case-study-result"><h4>Evaluation and outcome</h4><p>Execution accuracy improved from <strong>25.9%</strong> with the base Qn model to <strong>83.0%</strong> after data engineering and schema-context improvements. Execution accuracy means generated SQL runs and returns the same data as an analyst-written query for the same business question.</p></section>
+            <section class="case-study-block"><h4>Approach</h4><p>I built a hybrid retrieval-augmented generation (RAG) natural-language-to-SQL proof of concept from scratch with the Planning MIS team. I applied data engineering and clearer schema context to help the system interpret business questions and generate more accurate SQL. I validated 168 Finacle tables and 6,000 columns within a 900+ table, 60,000+ column schema.</p></section>
+            <section class="case-study-block case-study-result"><h4>Evaluation and outcome</h4><p>I established the baseline at <strong>25.9%</strong> execution accuracy on early, poorly structured data, then raised it to <strong>83.0%</strong> on a 1,000-query benchmark after data engineering and clearer schema context. Execution accuracy means generated SQL runs and returns the same data as an analyst-written query for the same business question.</p></section>
             <section class="case-study-block case-study-impact"><h4>Projected impact</h4><p>Calculated projection of over <strong>4,070 hours saved per year</strong> across the team. This is a projection, not realised savings.</p></section>
           </div>
           <p class="case-constraint">Confidential banking details are excluded.</p>
@@ -126,14 +127,14 @@
             <div class="project-content">
               <div class="tag-row"><span>Python</span><span>Hybrid retrieval</span><span>ChromaDB</span><span>BM25</span><span>LLMs</span></div>
               <h3>FinSight India</h3>
-              <p>An agentic financial research assistant for Indian markets. It retrieves information from company annual reports and RBI circulars, combines dense semantic retrieval with BM25 keyword search using Reciprocal Rank Fusion, and returns cited responses.</p>
+              <p>I built an agentic financial research assistant for Indian markets. It retrieves information from company annual reports and RBI circulars, combines dense semantic retrieval with BM25 keyword search using Reciprocal Rank Fusion, and returns cited responses.</p>
               <details class="project-details">
                 <summary>Method and limitations</summary>
                 <div class="project-details-grid">
                   <div><h4>Corpus</h4><p>Indian company annual reports and RBI circulars.</p></div>
                   <div><h4>Retrieval</h4><p>Dense semantic retrieval and BM25 keyword search are fused with Reciprocal Rank Fusion.</p></div>
-                  <div><h4>Cited responses</h4><p>The repository describes source-collection selection, streamed answers, and inline citations back to source pages.</p></div>
-                  <div><h4>Limitations and next evaluation steps</h4><p>The README lists future work on public NL2SQL benchmarks (Spider and BIRD), retrieval comparisons, gold-standard questions for faithfulness and citation precision, and latency and cost profiling.</p></div>
+                  <div><h4>Cited responses</h4><p>I designed source selection, streamed answers, and inline citations back to source pages.</p></div>
+                  <div><h4>Limitations and next evaluation steps</h4><p>I scoped future work on public NL2SQL benchmarks (Spider and BIRD), retrieval comparisons, gold-standard questions for faithfulness and citation precision, and latency and cost profiling.</p></div>
                 </div>
               </details>
               <div class="project-links"><a href="https://github.com/somebeing2/finsight-india" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">&#8599;</span></a></div>
@@ -142,12 +143,12 @@
 
           <article class="project-card" id="architect-project">
             <div class="project-topline"><span class="project-index">02 / DEVELOPER TOOLS</span><span class="project-arrow" aria-hidden="true">&#8599;</span></div>
-            <div class="project-graphic graphic-ide" aria-hidden="true"><div class="ide-window"><div class="ide-bar"><i></i><i></i><i></i><span>workspace.py</span></div><div class="code-lines"><b>01</b><span>import pandas as pd</span><b>02</b><span>df = pd.read_csv(...)</span><b>03</b><span>df.describe()</span><b>04</b><span class="code-accent"># explore the data</span></div><div class="ide-status">Python, R, SQL <span>Browser-native</span></div></div></div>
+            <div class="project-graphic graphic-ide" aria-hidden="true"><div class="ide-window"><div class="ide-bar"><i></i><i></i><i></i><span>workspace.py</span></div><div class="code-lines"><b>01</b><span>import pandas as pd</span><b>02</b><span>df = pd.read_excel(...)</span><b>03</b><span>df.groupby("region").sum()</span><b>04</b><span class="code-accent"># plot in the browser</span></div><div class="ide-status">Python, R, SQL <span>Browser-native</span></div></div></div>
             <div class="project-content">
-              <div class="tag-row"><span>WebAssembly</span><span>Python</span><span>R</span><span>SQL</span></div>
+              <div class="tag-row"><span>WebAssembly</span><span>Python</span><span>R</span><span>SQL</span><span>DuckDB-WASM</span><span>Plotly</span></div>
               <h3>Architect-WASM-IDE</h3>
-              <p>A browser-native development environment for Python, R and SQL built on WebAssembly. The README describes Python through Pyodide, R through WebR, SQL through DuckDB-WASM, and an in-browser CSV data profiler.</p>
-              <div class="project-proof"><strong>Execution model</strong><span>The repository describes an analytical workspace that runs in the browser without a project backend.</span></div>
+              <p>I built a browser-native development environment for Python, R and SQL on WebAssembly, with no project backend. It runs Python through Pyodide, R through WebR, and SQL through DuckDB-WASM, and adds Excel and CSV import, Plotly and base R plots, run history, a template gallery, a visual query builder, and optional AI-assisted code generation through Anthropic.</p>
+              <div class="project-proof"><strong>Execution model</strong><span>Code runs in the browser in separate Python and R workers with a CSV bridge between them; R support is base R. It is covered by Vitest and Playwright tests and deployed through GitHub Actions.</span></div>
               <div class="project-links"><a href="https://github.com/somebeing2/architect-ide" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">&#8599;</span></a></div>
             </div>
           </article>
@@ -158,7 +159,7 @@
             <div class="project-content">
               <div class="tag-row"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>SQL RFM</span><span>Sarvam</span><span>Groq</span></div>
               <h3>VyaparVoice</h3>
-              <p>A multilingual merchant-retention copilot that turns transaction history into customer win-back campaigns. It combines SQL-based RFM segmentation, deterministic offer and cashback controls, an 80/20 treatment-control design, and voice-led explanations in Kannada, Hindi, and English.</p>
+              <p>I built a multilingual merchant-retention copilot that turns transaction history into customer win-back campaigns. It combines SQL-based RFM segmentation, deterministic offer and cashback controls, a fixed 80/20 treatment-control split, and voice-led explanations in Kannada, Hindi, and English.</p>
               <div class="project-proof"><strong>Hackathon finalist</strong><span>Paytm Build for India AI Hackathon 2026 · Track 1: Merchant Growth AI · One of 130 finalists.</span></div>
               <p class="project-disclaimer">Independent solo project developed for the hackathon. It is not an official Paytm product, integration, or endorsement.</p>
               <details class="project-details vyaparvoice-details">
@@ -170,7 +171,7 @@
                     <div><h4>Offer and financial controls</h4><p>The effective discount ratio is capped at 22% (offer amount ÷ minimum qualifying bill). Configurable campaign spend caps range from ₹50 to ₹2,500; the default campaign cap is ₹300, with a default offer of ₹25 off a ₹150 minimum bill.</p></div>
                     <div><h4>Transactional integrity</h4><p>SQLite <code>BEGIN IMMEDIATE</code> transactions enforce cashback limits under concurrent redemption attempts. The Intent-to-Treat denominator is retained when the cap binds, preserving the treatment-control comparison.</p></div>
                     <div><h4>Multilingual AI architecture</h4><p>Live integrations are implemented for Sarvam and Groq speech and language services. Public anonymous sessions use pre-generated Sarvam audio, browser speech and deterministic templates; a PIN-unlocked session can use live provider APIs.</p></div>
-                    <div><h4>Experiment design</h4><p>An 80/20 treatment-control holdout supports Intent-to-Treat measurement. In the synthetic 48-hour scenario, 12 of 32 treatment customers and 1 of 8 control customers returned; Fisher's exact test gives p = 0.2364, so the difference is not statistically significant. The Bayesian estimate gives an 88.8% posterior probability that the treatment return rate exceeds control. A separate binomial model estimates a 42.2% chance that the cashback cap binds under its stated assumptions. The analytics layer also includes Wilson intervals and a multi-shop statistical power simulator.</p></div>
+                    <div><h4>Experiment design</h4><p>A fixed 80/20 treatment-control holdout supports Intent-to-Treat measurement. In the synthetic 48-hour scenario, 12 of 32 treatment customers and 1 of 8 control customers returned; Fisher's exact test gives p = 0.2364, so the difference is not statistically significant. The Bayesian estimate gives an 88.8% posterior probability that the treatment return rate exceeds control. A separate binomial model estimates a 42.2% chance that the cashback cap binds under its stated assumptions. The analytics layer also includes Wilson intervals and a multi-shop statistical power simulator.</p></div>
                     <div><h4>Deterministic evaluation</h4><p>All 60 cases passed across multilingual intent and readback, prompt-injection and policy guardrails, numeric grounding, and outbound PII blocking. This is a deterministic software benchmark, not live speech-recognition or raw LLM accuracy.</p></div>
                     <div><h4>Privacy and auditability</h4><p>Raw payer references are not persisted in cleartext or supplied to external LLM prompts; only aggregate store facts are passed to language models. Identifier hashes are pseudonymous, not irreversible anonymization. The application also maintains a SHA-256 audit chain. The prototype has no live customer consent-capture flow; a CSV without a consent field currently defaults imported records to opted-in, which must be changed before real deployment.</p></div>
                     <div><h4>Implementation ownership</h4><p>Solo project. I conceived and directed the product, architecture, policy specifications, evaluation criteria, deployment and validation. Implementation was developed iteratively with Arena.ai Agent Mode; Claude was used for product critique, architectural review and prompt development.</p></div>
@@ -193,8 +194,8 @@
             <div class="project-content">
               <div class="tag-row"><span>Multi-agent AI</span><span>Governance</span><span>Risk assessment</span></div>
               <h3>AURORA</h3>
-              <p>An AI platform for enterprise IT governance and pre-implementation project risk review. It assesses legal, regulatory compliance, data protection and privacy, AML, IT security, and governance and SDLC control risks.</p>
-              <div class="project-proof"><strong>Evidence-first review</strong><span>The README describes retrieved evidence, confidence scoring, flags for unsupported or vague claims, and an audit trail.</span></div>
+              <p>I built a prototype multi-agent AI platform for enterprise IT governance and pre-implementation project risk review. It assesses legal, regulatory compliance, data protection and privacy, AML, IT security, and governance and SDLC control risks.</p>
+              <div class="project-proof"><strong>Evidence-first review</strong><span>I designed it to surface retrieved evidence, confidence scores, flags for unsupported or vague claims, and an audit trail.</span></div>
               <div class="project-links"><a href="https://github.com/somebeing2/Aurora" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">&#8599;</span></a></div>
             </div>
           </article>
@@ -211,10 +212,26 @@
         </div>
         <div class="timeline">
           <article class="timeline-item">
-            <div class="timeline-date">OCT - DEC 2026</div><div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-date">NOV 2026 - PRESENT</div><div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-body">
+              <div class="timeline-title"><h3>CarQ Intern</h3><span class="timeline-type">INTERNSHIP</span><span class="status-pill">ONGOING</span></div>
+              <p class="timeline-subline">CarQ, Bengaluru</p>
+              <p class="muted">Contributing across product, operations, and analytics on CarQ's owner-side car experience platform.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">NOV - DEC 2026</div><div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-body">
               <div class="timeline-title"><h3>SDG Research and Data Fellow, UN Volunteers Programme</h3><span class="timeline-type">FELLOWSHIP</span><span class="status-pill">ONGOING</span></div>
               <p>Ongoing assignment through 31 December 2026.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">SEP 2026 - MAY 2027</div><div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-body">
+              <div class="timeline-title"><h3>Consulting Fellow, Umbrex Consulting Fellowship</h3><span class="timeline-type">FELLOWSHIP</span><span class="status-pill">ONGOING</span></div>
+              <p class="timeline-subline">Umbrex</p>
+              <p class="muted">Nine-month mentorship matched with a senior strategy and transformation adviser.</p>
             </div>
           </article>
           <article class="timeline-item">
@@ -273,8 +290,8 @@
           <div><span class="eyebrow">EDUCATION / 03</span><h2 id="education-title">Education</h2></div>
         </div>
         <div class="education-grid">
-          <article class="education-card"><span class="edu-status">IN PROGRESS</span><h3>MBA, Business Analytics</h3><p class="edu-program">CHRIST (Deemed to be University), Bengaluru</p><span class="edu-date">May 2025 to May 2027</span></article>
-          <article class="education-card"><span class="edu-status">COMPLETED</span><h3>Postgraduate Program in Data Science and Artificial Intelligence</h3><p class="edu-program">MIT xPRO</p><span class="edu-date">September 2025 to September 2026. One-year programme.</span></article>
+          <article class="education-card"><span class="edu-status">IN PROGRESS</span><h3>MBA, Business Analytics</h3><p class="edu-program">CHRIST (Deemed to be University), Bengaluru</p><span class="edu-date">May 2025 to April 2027</span></article>
+          <article class="education-card"><span class="edu-status">COMPLETED</span><h3>Postgraduate Program in Data Science and Artificial Intelligence</h3><p class="edu-program">MIT xPRO</p><span class="edu-date">September 2025 to September 2026. One-year programme. 36 CEUs. <a class="edu-link" href="assets/mit-xpro-certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF)</a></span></article>
           <article class="education-card"><span class="edu-status">COMPLETED</span><h3>BBA, Marketing</h3><p class="edu-program">St Joseph's College of Commerce (Autonomous), Bengaluru</p><span class="edu-date">August 2022 to April 2025</span></article>
         </div>
 
@@ -282,7 +299,7 @@
         <div class="learning-subsection" id="professional-learning" aria-labelledby="professional-learning-title">
           <div class="secondary-heading"><div><span class="meta-label">CERTIFICATIONS AND PROFESSIONAL LEARNING</span><h3 id="professional-learning-title">Professional learning</h3></div></div>
           <div class="learning-grid">
-            <article class="learning-card"><span class="edu-status">SELECTED | INCOMING</span><h4>FinTech Certificate Programme for Young Professionals</h4><p class="entry-subtitle">Indian Institute of Management Bangalore</p><p>Batch 2. Scheduled to commence in November 2026. Six-month programme divided into Part A (3 months) and Part B (3 months).</p></article>
+            <article class="learning-card"><span class="edu-status">ONGOING</span><h4>FinTech Certificate Programme for Young Professionals</h4><p class="entry-subtitle">Indian Institute of Management Bangalore</p><p>Batch 2. Commenced November 2026. Six-month programme divided into Part A (3 months) and Part B (3 months).</p></article>
             <article class="learning-card"><span class="edu-status">COMPLETED</span><h4>Bloomberg Financial Certifications</h4><p class="entry-subtitle">Bloomberg | July 2025</p><p>Bloomberg Market Concepts, Finance Fundamentals, Spreadsheet Analysis, and Environmental, Social and Governance (ESG).</p></article>
             <article class="learning-card"><span class="edu-status">COMPLETED</span><h4>Code in Place</h4><p class="entry-subtitle">Stanford University</p><p>Completed Stanford's Code in Place programming course.</p></article>
             <article class="learning-card"><span class="edu-status">IN PROGRESS</span><h4>Probability for AI</h4><p class="entry-subtitle">Stanford University</p><p>Currently studying probability concepts for artificial intelligence.</p></article>
@@ -300,7 +317,7 @@
             <span class="meta-label">SKILLS AND DOMAIN KNOWLEDGE</span>
             <div class="skills-groups">
               <div class="skill-group"><h3>Tools and Technologies</h3><div class="skill-chips"><span>Python</span><span>SQL</span><span>Power BI</span><span>MS Excel</span></div></div>
-              <div class="skill-group"><h3>Data Science and Applied AI</h3><div class="skill-chips"><span>Data Science</span><span>Data Analytics</span><span>Business Analytics</span><span>Applied AI</span><span>Generative AI</span><span>RAG and LLM Tooling</span><span>Agentic Retrieval Systems</span><span>Vector Databases</span><span>Model Evaluation and Benchmarking</span><span>Exploratory Data Analysis</span></div></div>
+              <div class="skill-group"><h3>Data Science and Applied AI</h3><div class="skill-chips"><span>Data Science</span><span>Data Analytics</span><span>Business Analytics</span><span>Data Engineering</span><span>Applied AI</span><span>Generative AI</span><span>RAG and LLM Tooling</span><span>Agentic Retrieval Systems</span><span>Vector Databases</span><span>Model Evaluation and Benchmarking</span><span>Exploratory Data Analysis</span></div></div>
               <div class="skill-group"><h3>Business and Domain</h3><div class="skill-chips"><span>Requirements Gathering</span><span>Data Mapping and Quality Control</span><span>Stakeholder Reporting</span><span>Financial Analysis</span><span>Finance Domain Knowledge</span><span>Regulatory Document Analysis</span><span>Marketing Domain Knowledge</span></div></div>
               <div class="skill-group"><h3>Languages</h3><div class="skill-chips"><span>English: Native/Bilingual</span><span>Malayalam: Native/Bilingual</span><span>Hindi: Professional Working</span><span>Kannada: Limited Working</span></div></div>
             </div>
@@ -320,7 +337,7 @@
           <article class="recognition-card"><span class="recognition-number">01</span><div><h3>Unstop Global Ranking</h3><p>Global Rank 10 among 3.5M+ users, Management Category Rank 4, and CHRIST University Rank 1, as of October 2026.</p></div></article>
           <article class="recognition-card"><span class="recognition-number">02</span><div><h3>Top 100 Unstoppable B-School Leaders 2026</h3><p>Named among the Top 100 Unstoppable B-School Leaders 2026, selected from 137,000+ nominations.</p></div></article>
           <article class="recognition-card"><span class="recognition-number">03</span><div><h3>Paytm Build for India AI Hackathon 2026</h3><p><strong>Finalist, one of 130 finalists.</strong> Track 1: Merchant Growth AI. Solo entry: VyaparVoice.</p></div></article>
-          <article class="recognition-card recognition-wide"><span class="recognition-number">04</span><div class="recognition-competition-content"><div class="competition-heading-row"><h3>Competition record</h3><p class="overall-record"><strong>Overall record</strong><span>21+ top-3 finishes across competitions</span></p></div><ul class="recognition-results"><li><strong>Top 50 Global finalist:</strong> Nothing Essentials Playground, among approximately 2,000 participants across four rounds.</li><li><strong>1st place:</strong> Strategy SIP Off, 1,447 participants.</li><li><strong>1st place:</strong> BoardRoom: The General Management Quiz, IIM Calcutta, 1,011 participants.</li><li><strong>1st place:</strong> MindMatrix, XLRI, 957 participants.</li><li><strong>2nd place:</strong> Entrequest, Delhi School of Economics, 385 participants.</li><li><strong>2nd place:</strong> Curiosity Curve, IIM Rohtak, 371 participants.</li><li><strong>3rd place:</strong> Macro Minds, IIM Calcutta, 574 participants.</li><li><strong>3rd place:</strong> Policy Innovators Challenge, IIM Udaipur, 323 participants.</li><li><strong>2nd place:</strong> Vigil Fraudathon, SPJIMR and HDFC Bank, 71 participants, three-round competition.</li><li><strong>3rd place:</strong> Techno Trail, IIM Udaipur, 479 participants.</li></ul></div></article>
+          <article class="recognition-card recognition-wide"><span class="recognition-number">04</span><div class="recognition-competition-content"><div class="competition-heading-row"><h3>Competition record</h3><p class="overall-record"><strong>Overall record</strong><span>21 top-3 finishes and 57 finalist positions across competitions</span></p></div><ul class="recognition-results"><li><strong>Top 50 Global finalist:</strong> Nothing Essentials Playground, among approximately 2,000 participants across four rounds.</li><li><strong>1st place:</strong> Strategy SIP Off, 1,447 participants.</li><li><strong>1st place:</strong> BoardRoom: The General Management Quiz, IIM Calcutta, 1,011 participants.</li><li><strong>1st place:</strong> MindMatrix, XLRI, 957 participants.</li><li><strong>2nd place:</strong> Entrequest, Delhi School of Economics, 385 participants.</li><li><strong>2nd place:</strong> Curiosity Curve, IIM Rohtak, 371 participants.</li><li><strong>3rd place:</strong> Macro Minds, IIM Calcutta, 574 participants.</li><li><strong>3rd place:</strong> Policy Innovators Challenge, IIM Udaipur, 323 participants.</li><li><strong>2nd place:</strong> Vigil Fraudathon, SPJIMR and HDFC Bank, 71 participants, three-round competition.</li><li><strong>3rd place:</strong> Techno Trail, IIM Udaipur, 479 participants.</li></ul></div></article>
           <article class="recognition-card"><span class="recognition-number">05</span><div><h3>Beyond GDP Youth Network</h3><p>One of 350+ young leaders in a global youth network focused on rethinking measures of progress.</p></div></article>
         </div>
         <div class="recognition-links">
@@ -335,12 +352,12 @@
       <section class="contact-section section" id="contact" aria-labelledby="contact-title">
         <div class="contact-grid">
           <div><span class="eyebrow">OPEN TO OPPORTUNITIES / 06</span><h2 id="contact-title">Let's build something<br><span class="gradient-text">worth measuring.</span></h2></div>
-          <div class="contact-copy"><p>Open to analytics and applied AI/ML opportunities, including internships and full-time roles. Let's build something worth measuring.</p><div class="contact-actions"><a class="button button-quiet" href="Kevin_Joseph_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">View Resume <span aria-hidden="true">&#8599;</span></a><a class="button button-primary" href="mailto:kevin.joseph@mba.christuniversity.in">Email me <span aria-hidden="true">&#8599;</span></a></div><div class="social-links"><a href="https://www.linkedin.com/in/kevin-joseph-in/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/somebeing2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a><a href="https://unstop.com/u/kevinjos5033" target="_blank" rel="noopener noreferrer">Unstop <span aria-hidden="true">&#8599;</span></a></div></div>
+          <div class="contact-copy"><p>Open to full-time Business Analyst, Data Analyst, Junior Data Scientist, Applied AI/ML, and Data Engineer roles across BFSI and other sectors. Let's build something worth measuring.</p><div class="contact-actions"><a class="button button-quiet" href="mailto:kevin.joseph@mba.christuniversity.in?subject=Resume%20request">Request resume <span aria-hidden="true">&#8599;</span></a><a class="button button-primary" href="mailto:kevin.joseph@mba.christuniversity.in">Email me <span aria-hidden="true">&#8599;</span></a></div><div class="social-links"><a href="https://www.linkedin.com/in/kevin-joseph-in/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/somebeing2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a><a href="https://unstop.com/u/kevinjos5033" target="_blank" rel="noopener noreferrer">Unstop <span aria-hidden="true">&#8599;</span></a></div></div>
         </div>
       </section>
     </main>
-    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">KJ</span><span>Kevin Joseph</span></a><span>Business analytics, data science, and applied AI.</span><a href="#home">Back to top <span aria-hidden="true">&#8593;</span></a></footer>
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">KJ</span><span>Kevin Joseph</span></a><span>Business analytics, data science, data engineering, and applied AI.</span><a href="#home">Back to top <span aria-hidden="true">&#8593;</span></a></footer>
   </div>
-  <script src="script.js?v=20261031a" defer></script>
+  <script src="script.js?v=20261203a" defer></script>
 </body>
 </html>
