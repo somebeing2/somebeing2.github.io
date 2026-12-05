@@ -27,3 +27,7 @@ Personal portfolio of Kevin Joseph: business analytics, data science, and applie
 Refined editorial dark theme: near-black paper, warm off-white serif headlines (Instrument Serif), Manrope body text, and monospaced labels (DM Mono). Hairline rules instead of cards with shadows, one pale blue accent used sparingly, dark only, no theme toggle. All colours live in `:root`, so changing the palette means changing a handful of values.
 
 Content is the source of truth: figures, dates, and disclaimers on the page are deliberate and should not be rounded, exaggerated, or removed.
+
+## Recognition
+
+Competition record: 21 top-3 finishes and 57 finalist positions across competitions, including IIM Calcutta, IIM Udaipur, XLRI, FMS Delhi, SPJIMR, and IIT Kharagpur.
