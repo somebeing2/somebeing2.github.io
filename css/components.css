@@ -1,2 +1,147 @@
 /* Rendered legacy content and interaction components. Existing factual HTML is styled, not rewritten. */
 .project-grid,.education-grid,.learning-grid,.recognition-grid{display:grid;gap:24px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.education-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.learning-grid,.recognition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-card,.education-card,.learning-card,.recognition-card{padding:22px;border:1px solid var(--line);background:var(--paper-deep)}.project-card h3,.education-card h3,.learning-card h4,.recognition-card h3{font-size:1.65rem;margin:10px 0}.project-card p,.education-card p,.learning-card p,.recognition-card p,.case-study p{line-height:1.75}.project-topline{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--soft)}.tag-row{font:10px var(--mono);color:var(--soft);text-transform:uppercase}.tag-row span:not(:last-child):after{content:' · '}.project-graphic{margin:18px -22px 20px;height:150px;background:var(--accent-soft)}.project-content{display:flex;flex-direction:column;gap:16px}.project-links,.social-links,.contact-actions{display:flex;flex-wrap:wrap;gap:14px}.project-links a,.social-links a{font:11px var(--mono);text-transform:uppercase;border-bottom:1px solid var(--line-strong)}details{border-block:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;font:11px var(--mono);text-transform:uppercase;color:var(--accent)}.project-details-grid,.vyaparvoice-detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:12px 0 20px}.project-details-grid h4,.vyaparvoice-detail-grid h4,.case-study-block h4{margin-bottom:7px;font:11px var(--mono);text-transform:uppercase;color:var(--soft)}.vyaparvoice-evidence{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}.vyaparvoice-evidence figure{margin:0}.vyaparvoice-evidence figcaption{font:10px var(--mono);color:var(--soft);margin-top:7px}.timeline{border-top:1px solid var(--line)}.timeline-item{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}.timeline-date,.timeline-type,.status-pill,.edu-status{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.timeline-title{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}.timeline-title h3{font-size:1.6rem}.status-pill{padding:2px 6px;border:1px solid var(--accent);color:var(--accent)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact-section h2{font-size:clamp(3rem,6vw,6rem)}.contact-copy{display:grid;gap:22px}.recognition-wide{grid-column:span 2}.quickview{position:fixed;inset:72px var(--pad) auto auto;z-index:15;width:min(620px,calc(100vw - 40px));padding:24px;border:1px solid var(--line-strong);background:var(--paper);box-shadow:0 12px 30px rgba(0,0,0,.16)}.quickview h2{font-size:2.5rem}.quickview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:20px 0;background:var(--line)}.quickview-grid div{padding:14px;background:var(--paper-deep)}.search-panel{display:flex;gap:10px;margin:20px 0}.search-panel input{flex:1;padding:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:12px var(--mono)}.search-results{display:grid;gap:8px}.search-results a{padding:10px;border-bottom:1px solid var(--line)}.noscript-content{max-width:60ch;padding:80px var(--pad)}@media(max-width:800px){.project-grid,.education-grid,.learning-grid,.recognition-grid,.project-details-grid,.vyaparvoice-detail-grid,.contact-grid{grid-template-columns:1fr}.recognition-wide{grid-column:auto}.timeline-item{grid-template-columns:1fr;gap:8px}.vyaparvoice-evidence{grid-template-columns:1fr}.quickview-grid{grid-template-columns:1fr}}
+
+
+/* Readability pass: body copy stays sans-serif, spaced and comfortably measured. */
+.chapter-body,
+.chapter-body p,
+.chapter-body li,
+.scroll-page .chapter-body,
+.scroll-page .chapter-body p,
+.scroll-page .chapter-body li {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.chapter-body {
+  max-width: 72ch;
+}
+.chapter-body p + p {
+  margin-top: 1.1rem;
+}
+.chapter-body h2,
+.chapter-body h3,
+.chapter-body h4 {
+  font-family: var(--serif);
+  line-height: 1.12;
+}
+.about-right,
+.about-lede,
+.skills-block,
+.interests-line {
+  max-width: 72ch;
+}
+.about-right p {
+  margin-top: 1rem;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.tag-row span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.tag-row span:not(:last-child)::after {
+  content: none;
+}
+.skill-groups {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+.skill-group h3 {
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-chips span {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  font: 12px/1.4 var(--sans);
+  color: var(--ink);
+}
+.shelf-status {
+  margin: 22px 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.shelf-section {
+  margin-top: 34px;
+}
+.shelf-section h3,
+.expanded-edition h3 {
+  margin-bottom: 14px;
+  font-size: 1.7rem;
+}
+.shelf-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shelf-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.shelf-list strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.shelf-author {
+  color: var(--soft);
+  font-size: .88rem;
+}
+.shelf-selected {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.expanded-edition {
+  margin-top: 38px;
+  padding-top: 4px;
+}
+.expanded-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 42px;
+  padding: 18px 0 24px;
+}
+.expanded-grid h3:not(:first-child) {
+  margin-top: 30px;
+}
+.shelf-outside {
+  margin-top: 34px;
+  color: var(--soft);
+}
+@media (max-width: 800px) {
+  .shelf-list,
+  .shelf-selected,
+  .expanded-grid {
+    grid-template-columns: 1fr;
+  }
+  .chapter-body,
+  .chapter-body p,
+  .chapter-body li {
+    font-size: .98rem;
+    line-height: 1.75;
+  }
+}

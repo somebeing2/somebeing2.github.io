@@ -51,7 +51,361 @@
     }
   ],
   "contactEmail": "kevin.joseph@mba.christuniversity.in",
-  "shelf": [],
+  "shelf": {
+    "status": "Finished",
+    "selectedEdition": [
+      [
+        "Man's Search for Meaning",
+        "Viktor Frankl"
+      ],
+      [
+        "Psychology of Money",
+        "Morgan Housel"
+      ],
+      [
+        "The Art of War",
+        "Sun Tzu"
+      ],
+      [
+        "Siddhartha",
+        "Herman Hesse"
+      ],
+      [
+        "The Little Prince",
+        ""
+      ],
+      [
+        "The Almanack of Naval Ravikant",
+        ""
+      ],
+      [
+        "The Tao of Charlie Munger",
+        ""
+      ],
+      [
+        "Flowers for Algernon",
+        "Daniel Keyes"
+      ],
+      [
+        "Anything You Want",
+        "Derek Sivers"
+      ],
+      [
+        "Enchiridion",
+        "Epictetus"
+      ],
+      [
+        "Same as Ever",
+        "Morgan Housel"
+      ]
+    ],
+    "books": [
+      [
+        "Man's Search for Meaning",
+        "Viktor Frankl"
+      ],
+      [
+        "Atomic Habits",
+        "James Clear"
+      ],
+      [
+        "Psychology of Money",
+        "Morgan Housel"
+      ],
+      [
+        "The Dip",
+        "Seth Godin"
+      ],
+      [
+        "Can't Hurt Me",
+        "David Goggins"
+      ],
+      [
+        "Outwitting the Devil",
+        "Napoleon Hill"
+      ],
+      [
+        "Attitude is Everything",
+        "Jeff Keller"
+      ],
+      [
+        "As a Man Thinketh",
+        "James Allen"
+      ],
+      [
+        "Seneca: On the Shortness of Life",
+        "Seneca"
+      ],
+      [
+        "You Are Too Good To Feel This Bad",
+        "Nate Dallas"
+      ],
+      [
+        "48 Laws of Power",
+        "Robert Greene"
+      ],
+      [
+        "The Art of War",
+        "Sun Tzu"
+      ],
+      [
+        "The Prophet",
+        "Kahlil Gibran"
+      ],
+      [
+        "The Bible",
+        ""
+      ],
+      [
+        "Siddhartha",
+        "Herman Hesse"
+      ],
+      [
+        "Even A Stone Buddha Can Talk",
+        ""
+      ],
+      [
+        "Even Monkeys Fall From Trees",
+        "David Galef"
+      ],
+      [
+        "The Little Prince",
+        ""
+      ],
+      [
+        "Excellent Advice for Living",
+        "Kevin Kelly"
+      ],
+      [
+        "Hidden Genius",
+        "Polina Marinova Pompliano"
+      ],
+      [
+        "The Almanack of Naval Ravikant",
+        ""
+      ],
+      [
+        "Barking Up The Wrong Tree",
+        "Eric Barker"
+      ],
+      [
+        "The Tao of Charlie Munger",
+        ""
+      ],
+      [
+        "Flowers for Algernon",
+        "Daniel Keyes"
+      ],
+      [
+        "Ikigai",
+        "Hector Garcia and Francisca Miralles"
+      ],
+      [
+        "Japanese Proverbs",
+        "David Galef"
+      ],
+      [
+        "The Boy, The Fox, The Mole and The Horse",
+        "Charlie Mackesy"
+      ],
+      [
+        "A Few Lessons from Sherlock Holmes",
+        "Peter Bevelin"
+      ],
+      [
+        "David and Goliath",
+        "Malcolm Gladwell"
+      ],
+      [
+        "The 50th Law",
+        "Robert Greene and 50 Cent"
+      ],
+      [
+        "Elon Musk",
+        "Ashlee Vance"
+      ],
+      [
+        "The Basic Laws of Human Stupidity",
+        "Carlo M. Cipolla"
+      ],
+      [
+        "100 Iconic Quotes from Famous Books",
+        ""
+      ],
+      [
+        "Dance First. Think Later",
+        "Kathryn and Ross Petras"
+      ],
+      [
+        "Do Epic Shit",
+        "Ankur Warikoo"
+      ],
+      [
+        "It Always Seems Impossible Until It Is Done",
+        "Kathryn and Ross Petras"
+      ],
+      [
+        "Winning Long Term Games",
+        "Luca Dellanna"
+      ],
+      [
+        "The Zurich Axioms",
+        "Max Gunther"
+      ],
+      [
+        "Jonathan Livingston Seagull",
+        "Richard Bach"
+      ],
+      [
+        "The Siddha Mind: Dialogues with Coaches",
+        "Kapil Gupta MD"
+      ],
+      [
+        "The Woke Salaryman Crash Course on Capitalism & Money",
+        "Goh Wei Choon and He Ruiming"
+      ],
+      [
+        "Anything You Want",
+        "Derek Sivers"
+      ],
+      [
+        "The Sketchbook of Wisdom",
+        "Vishal Khandelwal"
+      ],
+      [
+        "Book of Wise Sayings",
+        "W.A. Clouston"
+      ],
+      [
+        "Chanakya Neeti",
+        "Chanakya"
+      ],
+      [
+        "Hacker Laws",
+        "Dave Kerr"
+      ],
+      [
+        "The Art of Being Alone",
+        "Renuka Gavrani"
+      ],
+      [
+        "Transform Your Habits",
+        "James Clear"
+      ],
+      [
+        "The Stoicism Book of Quotes",
+        "Nick Benas and Kortney Yasenka"
+      ],
+      [
+        "Think Straight",
+        "Darius Foroux"
+      ],
+      [
+        "Flash Wisdom",
+        "Russ Kick"
+      ],
+      [
+        "Enchiridion",
+        "Epictetus"
+      ],
+      [
+        "Great Astronomers: Galileo Galilei",
+        "Sir Robert S. Ball"
+      ],
+      [
+        "Seven Pillars of Wisdom",
+        "T.E. Lawrence"
+      ],
+      [
+        "Same as Ever",
+        "Morgan Housel"
+      ],
+      [
+        "Life's Little Instruction Book 1",
+        "H. Jackson Brown Jr."
+      ],
+      [
+        "Life's Little Instruction Book 2",
+        "H. Jackson Brown Jr."
+      ],
+      [
+        "Life's Little Instruction Book 3",
+        "H. Jackson Brown Jr."
+      ],
+      [
+        "Advice on Upskilling",
+        "Justin Skycak"
+      ],
+      [
+        "Two Thoughts",
+        "Jim O'Shaughnessy and Vatsal Kaushik"
+      ],
+      [
+        "God of All: My Divine Realm is the Endless Abyss",
+        ""
+      ],
+      [
+        "RAG Made Simple: The Complete Visual Guide to Retrival Augumented Generation(Super Ai Engineering Series)",
+        "Nir Diamant"
+      ]
+    ],
+    "articles": [
+      "Farnam Street Articles",
+      "Morgan Housel's Articles on Collab Fund Blog",
+      "The Usefulness of Useless Knowledge",
+      "The Real Lessons from Kodak's Decline",
+      "Searching for Outliers",
+      "Mathematics without Mathematicians"
+    ],
+    "others": [
+      [
+        "Little Girls Wiser Than Men",
+        "Leo Tolstoy"
+      ],
+      [
+        "Tao of Seneca",
+        "compiled by Tim Ferriss et al."
+      ],
+      [
+        "Nobody Wants to Study, Everybody Wants to Learn",
+        "Sidu Ponnappa"
+      ],
+      [
+        "100 Mental Models (Preview and Quotes)",
+        ""
+      ]
+    ],
+    "influenced": [
+      [
+        "Jonathan Livingston Seagull",
+        "Richard Bach"
+      ],
+      [
+        "Siddhartha",
+        "Herman Hesse"
+      ],
+      [
+        "Book of Wise Sayings",
+        "W.A. Clouston"
+      ],
+      [
+        "Hacker Laws",
+        "Dave Kerr"
+      ],
+      [
+        "Same as Ever",
+        "Morgan Housel"
+      ],
+      [
+        "Man's Search for Meaning",
+        "Viktor Frankl"
+      ],
+      [
+        "The Psychology of Money",
+        "Morgan Housel"
+      ]
+    ]
+  },
   "errata": [
     "SQL Studio savings are a projection, not realised savings.",
     "VyaparVoice uses synthetic data and has no real merchant pilot, customer messaging campaign or field usability test.",
