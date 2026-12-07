@@ -443,3 +443,115 @@
 .chapter-body > section {
   padding-bottom: 0;
 }
+
+
+/* Contact actions should hug their labels, not stretch to the height of the grid row. */
+.contact-actions {
+  align-items: flex-start;
+}
+.button {
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  line-height: 1.4;
+}
+
+/* A small, personal link without inventing a project description. */
+.cover-fun,
+.fun-project-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+.cover-fun {
+  margin-top: 18px;
+  font: 11px var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.cover-fun a,
+.fun-project-line a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+.fun-project-line {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.fun-project-line a {
+  font: 1.05rem var(--serif);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Selected edition: numbered reading cards rather than a second plain index. */
+.shelf-feature {
+  counter-reset: shelf-feature;
+  gap: 12px 18px;
+}
+.shelf-feature li {
+  counter-increment: shelf-feature;
+  position: relative;
+  min-height: 82px;
+  padding: 17px 18px 17px 52px;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+.shelf-feature li:before {
+  content: counter(shelf-feature, decimal-leading-zero);
+  position: absolute;
+  top: 19px;
+  left: 18px;
+  color: var(--accent);
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+}
+.shelf-feature li:after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+.shelf-feature strong {
+  font: 1.14rem/1.28 var(--serif);
+}
+.shelf-feature li:hover {
+  border-color: var(--line-strong);
+}
+
+.chapter-body .project-card h3,
+.chapter-body .case-study-header h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.cover-fun span:after {
+  content: ":";
+}
+.cover-fun a {
+  color: var(--accent);
+}
+
+.chapter-body .project-arrow {
+  display: none;
+}
+
+.fun-project-line {
+  margin-bottom: 24px;
+}
+
+.fun-project-line .meta-label:after {
+  content: ":";
+}
