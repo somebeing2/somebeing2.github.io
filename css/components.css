@@ -145,3 +145,46 @@
     line-height: 1.75;
   }
 }
+
+/* Final readability guard: legacy fragments cannot make body copy italic or serif. */
+.chapter-body,
+.chapter-body p,
+.chapter-body li,
+.chapter-body span,
+.chapter-body strong,
+.chapter-body a,
+.chapter-body code,
+.chapter-body small,
+.scroll-page .chapter-body,
+.scroll-page .chapter-body p,
+.scroll-page .chapter-body li,
+.scroll-page .chapter-body span,
+.scroll-page .chapter-body strong,
+.scroll-page .chapter-body a {
+  font-family: var(--sans) !important;
+  font-style: normal !important;
+}
+.chapter-body h1,
+.chapter-body h2,
+.chapter-body h3,
+.chapter-body h4,
+.scroll-page .chapter-body h1,
+.scroll-page .chapter-body h2,
+.scroll-page .chapter-body h3,
+.scroll-page .chapter-body h4 {
+  font-family: var(--serif) !important;
+  font-style: normal !important;
+}
+.chapter-body .eyebrow,
+.chapter-body .meta-label,
+.chapter-body .timeline-date,
+.chapter-body .timeline-type,
+.chapter-body .status-pill,
+.chapter-body .edu-status,
+.chapter-body summary {
+  font-family: var(--mono) !important;
+}
+.education-card h3 {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
