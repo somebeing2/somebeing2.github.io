@@ -15,6 +15,10 @@
   line-height: 1.8;
 }
 .chapter-body {
+  max-width: 100%;
+}
+.chapter-body p,
+.chapter-body li {
   max-width: 72ch;
 }
 .chapter-body p + p {
@@ -198,4 +202,244 @@
 }
 .project-proof strong {
   color: var(--ink);
+}
+
+
+/* Editorial hierarchy: labels, subheads and cards share one readable system. */
+.eyebrow,
+.meta-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+.chapter-body .case-study-block h4,
+.chapter-body .project-details-grid h4,
+.chapter-body .vyaparvoice-detail-grid h4,
+.chapter-body .teaching-block h4,
+.chapter-body .competition-highlight h4 {
+  margin: 26px 0 12px;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--sans) !important;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.case-study-grid {
+  gap: 30px;
+}
+.case-study-block {
+  padding-bottom: 4px;
+}
+.case-study-block p + p {
+  margin-top: 10px;
+}
+.project-details-grid,
+.vyaparvoice-detail-grid {
+  gap: 26px;
+}
+.timeline-group {
+  margin-top: 36px;
+}
+.timeline-group-title {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--sans) !important;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.timeline {
+  display: grid;
+  gap: 16px;
+  border-top: 0;
+}
+.timeline-item {
+  display: block;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+.timeline-marker {
+  display: none;
+}
+.timeline-date {
+  display: block;
+  margin-bottom: 9px;
+}
+.timeline-title {
+  margin-bottom: 7px;
+}
+.timeline-title h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+}
+.timeline-company,
+.timeline-subline {
+  color: var(--ink);
+  font-weight: 500;
+}
+.timeline-body p + p,
+.timeline-body ul {
+  margin-top: 10px;
+}
+.timeline-body ul {
+  padding-left: 20px;
+}
+.education-grid {
+  gap: 28px;
+}
+.education-card,
+.learning-card {
+  padding: 26px;
+}
+.education-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.education-card h3 {
+  margin: 4px 0 0;
+  line-height: 1.16;
+}
+.edu-program {
+  color: var(--ink);
+  font-weight: 500;
+}
+.edu-date {
+  margin-top: auto;
+  line-height: 1.65;
+}
+.learning-subsection {
+  margin-top: 48px;
+}
+.learning-grid {
+  gap: 26px;
+}
+.learning-card h4 {
+  line-height: 1.18;
+}
+.recognition-feature-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+}
+.recognition-card {
+  padding: 26px;
+}
+.recognition-card h3 {
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+}
+.recognition-number {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font: 12px var(--mono);
+}
+.recognition-card-strong {
+  border-color: var(--line-strong);
+}
+.recognition-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+}
+.recognition-card-links a {
+  border-bottom: 1px solid var(--line-strong);
+  font: 11px var(--mono);
+  text-transform: uppercase;
+}
+.competition-card {
+  margin-top: 24px;
+}
+.competition-heading-row {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 30px;
+  align-items: start;
+}
+.overall-record {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.overall-record strong {
+  color: var(--ink);
+  font-size: 1.12rem;
+}
+.competition-highlight {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+}
+.competition-details {
+  margin-top: 24px;
+  border-block: 0;
+}
+.competition-details summary {
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.recognition-results {
+  columns: 2;
+  column-gap: 40px;
+  margin: 20px 0 0;
+  padding-left: 20px;
+}
+.recognition-results li {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+@media (max-width: 800px) {
+  .recognition-feature-grid,
+  .competition-heading-row {
+    grid-template-columns: 1fr;
+  }
+  .recognition-results {
+    columns: 1;
+  }
+  .timeline-item {
+    padding: 20px;
+  }
+}
+
+
+/* The chapter wrapper already carries the title, so the supplied section heading is redundant in rendered chapters. */
+.chapter-body .section-heading > div {
+  display: none;
+}
+.chapter-body .section-heading {
+  margin-bottom: 30px;
+  justify-content: flex-start;
+}
+.chapter-body .section-heading p {
+  max-width: 64ch;
+}
+.education-grid,
+.learning-grid,
+.recognition-feature-grid {
+  align-items: start;
+}
+
+.chapter-body .secondary-heading h3 {
+  margin: 0 0 18px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--sans) !important;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chapter-body > section {
+  padding-bottom: 0;
 }

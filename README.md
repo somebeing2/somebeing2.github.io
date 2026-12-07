@@ -10,4 +10,4 @@ Preview locally with `python3 -m http.server 8000` and open `http://localhost:80
 ## Content and design rules
 The portfolio preserves existing metrics, dates, links, organisation names, disclaimers and limitations. It uses self-hosted Instrument Serif, Manrope and DM Mono fonts in `assets/fonts`. The light paper theme is the default; night reading is an optional manual and system theme. Long details use native `<details>` panels. The original Umami analytics, structured data, canonical, social tags and favicons remain in `index.html`.
 
-See `AGENTS.md` for the complete file map, schema, hard constraints, and copy-paste prompts for future AI edits. This branch is `redesign/working-draft`; it is not merged to `main`.
+See `AGENTS.md` for the complete file map, schema, hard constraints, and copy-paste prompts for future AI edits. The site deploys from `main` through GitHub Pages; make changes on a branch, verify desktop and mobile layouts, then merge after review.
