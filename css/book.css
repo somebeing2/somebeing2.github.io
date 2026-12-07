@@ -1,2 +1,52 @@
 /* Desktop book mode: page pairs, paper rules and restrained page-turn treatment. */
 #book{min-height:calc(100vh - 72px)}.book-page{position:relative;min-height:calc(100vh - 110px);padding:clamp(38px,6vw,78px) clamp(8px,4vw,54px);border-bottom:1px solid var(--line);background:var(--paper)}.book-page:after{content:attr(data-page);position:absolute;right:clamp(8px,4vw,54px);bottom:20px;font:10px var(--mono);color:var(--soft)}.cover{display:grid;align-content:center;min-height:calc(100vh - 72px);border-bottom:0}.cover .kicker{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.cover h1{max-width:720px;margin-top:20px;font-size:clamp(4rem,10vw,9.5rem);line-height:.85}.cover .subtitle{max-width:46ch;margin:28px 0 12px;font:italic clamp(1.4rem,2.5vw,2.4rem)/1.2 var(--serif);color:var(--ink)}.cover .role{max-width:55ch}.cover-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.stats{display:flex;gap:1px;margin-top:60px;background:var(--line);border:1px solid var(--line)}.stat{flex:1;padding:18px;background:var(--paper-deep)}.stat strong{display:block;color:var(--ink);font:2rem var(--serif)}.stat span{font:10px var(--mono);color:var(--soft)}.contents-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:34px;border-top:1px solid var(--line)}.contents-list a{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink)}.chapter-num{font:12px var(--mono);color:var(--accent)}.running-head{display:flex;justify-content:space-between;margin-bottom:42px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}.chapter-title{display:grid;grid-template-columns:90px 1fr;gap:24px;margin-bottom:38px}.chapter-title .chapter-num{font-size:24px}.chapter-title h2{font-size:clamp(2.8rem,6vw,6rem)}.chapter-summary{margin-top:12px;color:var(--accent);font:italic 1.3rem var(--serif)}.chapter-body{max-width:74ch}.chapter-body>article,.chapter-body>section{border-top:1px solid var(--line);padding-top:26px}.chapter-body article{background:transparent}.chapter-body .project-graphic{display:none}.chapter-body .project-content{padding:0}.chapter-body .case-study{border:0}.chapter-body .case-study-header{padding:0 0 22px}.chapter-body .project-card{border:0}.chapter-body .project-card h3{font-size:2rem}.chapter-body .project-card .project-topline{padding:0 0 18px}.chapter-body .project-card .project-content{padding:0}.chapter-body .project-card .tag-row{margin-bottom:12px}.chapter-nav{display:flex;justify-content:space-between;gap:20px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font:11px var(--mono);text-transform:uppercase}.chapter-nav button{color:var(--accent)}.dropcap:first-letter{float:left;margin:.08em .1em 0 0;color:var(--accent);font:4.8em/.72 var(--serif)}.errata-list{display:grid;gap:14px;margin-top:28px;padding:0;list-style:none}.errata-list li{padding:16px;border-left:2px solid var(--accent);background:var(--accent-soft)}.shelf-empty{display:none}@media(min-width:1025px){.book-page{transition:transform .5s var(--ease),opacity .4s ease}.book-page.turning{transform:rotateY(-8deg);opacity:.15;transform-origin:left center}.spread{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.spread>.book-page{min-height:calc(100vh - 110px);padding-inline:clamp(24px,4vw,60px)}}@media(max-width:1024px){.book-page{min-height:auto;padding-block:54px}.contents-list{grid-template-columns:1fr}.spread{display:block}.cover h1{font-size:clamp(3.5rem,15vw,7rem)}.stats{margin-top:36px;flex-direction:column}}
+
+
+/* Content-first page rhythm: short chapters no longer leave a forced empty page below the text. */
+.book-page {
+  min-height: auto;
+  padding-bottom: 56px;
+}
+.cover {
+  min-height: calc(100vh - 72px);
+}
+.chapter-body {
+  max-width: 100%;
+}
+.chapter-body > p,
+.chapter-body > section > p,
+.case-study-block p,
+.project-card p,
+.timeline-body p,
+.timeline-body li {
+  max-width: 72ch;
+}
+.stats {
+  align-items: stretch;
+}
+.stat {
+  padding: 22px;
+}
+.stat strong {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+.stat span {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.55;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.shelf-heading {
+  grid-template-columns: 1fr;
+}
+.chapter-title.no-number {
+  grid-template-columns: 1fr;
+}
+
+.spread > .book-page {
+  min-height: auto;
+}
