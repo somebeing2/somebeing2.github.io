@@ -1,6 +1,6 @@
 /* Compatibility stylesheet entry point. The redesign is split into small editable modules. */
-@import url('css/tokens.css?v=20261207d');
-@import url('css/base.css?v=20261207d');
-@import url('css/book.css?v=20261207d');
-@import url('css/scroll.css?v=20261207d');
-@import url('css/components.css?v=20261207d');
+@import url('css/tokens.css?v=20261207e');
+@import url('css/base.css?v=20261207e');
+@import url('css/book.css?v=20261207e');
+@import url('css/scroll.css?v=20261207e');
+@import url('css/components.css?v=20261207e');
