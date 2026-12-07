@@ -1,66 +1,25 @@
-# AGENTS.md: how to edit this site safely
+# AGENTS.md
 
-This is a plain static portfolio: `index.html`, `style.css`, `script.js`, and a few images in `assets/`. No build step, no frameworks, no package manager. GitHub Pages serves the repository root, so whatever is on `main` is the live site.
+## Purpose
+This is Kevin Joseph's static GitHub Pages portfolio, presented as **Kevin Joseph: Working Draft**, a book-like interface for applied AI, analytics, business and data work. It deploys from the repository root with no build step.
 
-## Rules that keep the site intact
+## File map
+- `index.html`: metadata, analytics, shell, legacy anchors and noscript fallback.
+- `data/content.json`: single editable content source. HTML fragments preserve the existing factual copy verbatim.
+- `css/tokens.css`: self-hosted fonts, colours, spacing and motion tokens.
+- `css/base.css`, `book.css`, `scroll.css`, `components.css`: small presentation modules. `style.css` is the compatibility import entry point.
+- `js/data.js`, `router.js`, `book.js`, `scroll.js`, `search.js`, `quickview.js`, `theme.js`: vanilla modules. `script.js` is the compatibility entry point.
+- `assets/`: existing PDFs, screenshots, diagram, icons and self-hosted fonts.
 
-1. **Change text inside existing tags.** Do not restructure sections, rename classes, or reorder blocks unless the task is explicitly a redesign.
-2. **Keep every class name.** CSS targets them. If you remove a class from the HTML, its styles become dead code; if you rename one, the element loses its styling.
-3. **Keep every link destination.** Do not invent URLs. If a new link is needed, ask the owner for the exact URL first.
-4. **Do not add frameworks, bundlers, trackers, or cookie banners.** One small Umami analytics script is already present in `<head>`; leave it alone.
-5. **Do not reintroduce a theme toggle.** The design is dark only. There is no light mode to switch to.
-6. **Do not use em dashes (—) in new copy.** Use commas, colons, or full stops.
-7. **Match the tone.** First person, plain sentences, specific numbers, no hype words such as "passionate", "revolutionary", or "game-changing".
-8. **Keep the disclaimers.** The SQL Studio "proof of concept" line, the VyaparVoice "independent solo project" line, and the "projection, not realised savings" wording are deliberate and must stay.
-9. **Bump the cache-busting version** in `index.html` whenever `style.css` or `script.js` changes:
-   `style.css?v=YYYYMMDDx` and `script.js?v=YYYYMMDDx` (for example `v=20261205a`). Without this, visitors keep the old file.
-10. **Run the checker before finishing:** `python3 check.py`. Fix anything it reports.
+## Content schema
+`content.json` contains `profile`, `sections` (`preface`, `work`, `experience`, `education`, `recognition`, `contact`), `chapters` with `number`, `id`, `title`, `summary`, and verbatim `html`, `contactEmail`, `errata`, and `shelf`. Example: `{ "number": "02", "id": "finsight-project", "title": "FinSight India", "summary": "Agentic financial research assistant", "html": "<article>...</article>" }`.
 
-## Where things live
+## Design and hard constraints
+Use plain HTML, CSS and vanilla JavaScript only. Do not add frameworks, bundlers, CDN dependencies, APIs, secrets, emojis, em dashes, invented metrics, testimonials or visible placeholder content. Preserve every factual statement, number, date, caveat, disclaimer, link, analytics identifier, structured-data field and legacy anchor. Use Instrument Serif, Manrope and DM Mono from `assets/fonts`. Keep the paper theme light by default with night reading available manually and through the system preference. Keep source files compact and keep one declaration per CSS line. Use `<details>` for long detail panels and preserve keyboard access, focus states, semantic headings, alt text and the skip link.
 
-The HTML is organised by numbered section comments. Jump to the comment, edit inside it, stop at the next one.
+## How to ask an AI to edit this site
+1. **Change text:** `Edit only data/content.json. Change [exact field] to [exact replacement]. Preserve all other text, numbers, dates, links, caveats and disclaimers. Return the full file.`
+2. **Add a project:** `Edit only data/content.json. Add one chapter using the existing schema. Use only the supplied factual copy, links, tags and limitations. Return the full file.`
+3. **Change the theme:** `Edit only css/tokens.css. Change the named colour or spacing tokens while preserving WCAG AA contrast, font declarations, one declaration per line and all existing token names. Return the full file.`
 
-| Marker in `index.html` | What it contains | Styles in `style.css` |
-| --- | --- | --- |
-| `<!-- SECTION: hero -->` | Name, headline, intro, buttons, proof numbers | Hero, proof strip |
-| `<!-- SECTION: work -->` | Featured SQL Studio case study, four project cards | Case study, project cards |
-| `<!-- SECTION: experience -->` | Timeline of roles and leadership | Experience timeline |
-| `<!-- SECTION: education -->` | Degrees and professional learning | Education |
-| `<!-- SECTION: about -->` | About text, skills, interests | About |
-| `<!-- SECTION: recognition -->` | Rankings, competitions, awards | Recognition |
-| `<!-- SECTION: contact -->` | Contact copy, buttons, social links | Contact |
-| Footer | Copyright line and back-to-top | Footer |
-
-Inside `style.css` the same order applies, numbered 1 to 16:
-
-1. Tokens (colours, fonts, spacing)
-2. Base and typography
-3. Layout helpers
-4. Header and navigation
-5. Hero and proof strip
-6. Section headings
-7. Featured case study
-8. Project cards and their illustrations
-9. Experience timeline
-10. Education
-11. About
-12. Recognition
-13. Contact and footer
-14. Motion
-15. Responsive breakpoints (1024px, 860px, 480px)
-
-## Common edits
-
-**Change wording:** edit the text between the tags in `index.html`. Leave the tags alone.
-
-**Change a colour:** edit the token in `:root` at the top of `style.css`, not individual rules. `--ink` is the main text colour, `--muted` is secondary text, `--accent` is the pale blue highlight, `--black` and `--surface` are the backgrounds, `--line` and `--line-strong` are the hairlines.
-
-**Add a project card:** copy an existing `<article class="project-card">` block inside `<!-- SECTION: work -->` and edit its text. Keep `project-graphic` empty of new markup or reuse one of the existing illustrations.
-
-**Add a timeline entry:** copy a `<div class="timeline-item">` block inside `<!-- SECTION: experience -->`. Keep the three parts: date, marker, body.
-
-**Add a link:** add an `<a>` inside the relevant paragraph or button row, with `target="_blank" rel="noopener noreferrer"` for external URLs.
-
-## Checking your work
-
-`python3 check.py` verifies tag balance, duplicate IDs, internal anchors, local files, image alt text, and cache-busting versions. It exits non-zero when something is wrong. Preview locally with `python3 -m http.server` and open `http://localhost:8000`.
+Run `python3 check.py` and preview with `python3 -m http.server 8000`. Bump every `?v=` string whenever a CSS or JS file changes. Do not merge to `main`.
