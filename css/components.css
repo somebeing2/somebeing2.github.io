@@ -188,3 +188,14 @@
   overflow-wrap: anywhere;
   font-size: clamp(1.3rem, 2vw, 1.7rem);
 }
+
+
+.project-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+}
+.project-proof strong {
+  color: var(--ink);
+}
