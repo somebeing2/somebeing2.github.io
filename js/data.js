@@ -427,7 +427,7 @@
   window.PortfolioViews = { getChapters, bindShelfControls };
   window.PortfolioData = {
     value: null,
-    ready: fetch('data/content.json?v=20261207m')
+    ready: fetch('data/content.json?v=20261208a')
       .then((r) => r.json())
       .then((d) => {
         window.PortfolioData.value = d;

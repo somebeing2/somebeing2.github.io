@@ -328,3 +328,8 @@ main {
     font-size: 10px;
   }
 }
+
+/* Make the hidden attribute win over component display rules (fixes library filter). */
+[hidden] {
+  display: none !important;
+}

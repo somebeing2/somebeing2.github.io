@@ -1,6 +1,6 @@
 /* Compatibility stylesheet entry point. The design is split into five clean modules. */
-@import url('css/tokens.css?v=20261207m');
-@import url('css/base.css?v=20261207m');
-@import url('css/book.css?v=20261207m');
-@import url('css/scroll.css?v=20261207m');
-@import url('css/components.css?v=20261207m');
+@import url('css/tokens.css?v=20261208a');
+@import url('css/base.css?v=20261208a');
+@import url('css/book.css?v=20261208a');
+@import url('css/scroll.css?v=20261208a');
+@import url('css/components.css?v=20261208a');
