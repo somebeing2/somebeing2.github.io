@@ -1,10 +1,111 @@
-/* Tokens and self-hosted type. Keep one declaration per line. HOW TO EDIT: change colour, spacing and timing here. */
-@font-face{font-family:Instrument Serif;src:url('../assets/fonts/instrument-serif-regular.woff2') format('woff2');font-style:normal;font-display:swap}
-@font-face{font-family:Instrument Serif;src:url('../assets/fonts/instrument-serif-italic.woff2') format('woff2');font-style:italic;font-display:swap}
-@font-face{font-family:Manrope;src:url('../assets/fonts/manrope-regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Manrope;src:url('../assets/fonts/manrope-medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Manrope;src:url('../assets/fonts/manrope-semibold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:DM Mono;src:url('../assets/fonts/dm-mono-regular.woff2') format('woff2');font-weight:400;font-display:swap}
-:root{--paper:#f4f0e8;--paper-deep:#e9e2d6;--ink:#1d252d;--muted:#59616a;--soft:#7d827f;--line:#cfc7b9;--line-strong:#9b9488;--accent:#164d63;--accent-soft:#d7e3e4;--serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--mono:'DM Mono',monospace;--max:1200px;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.16,1,.3,1)}
-html.night{--paper:#111416;--paper-deep:#181c1e;--ink:#f0eee8;--muted:#b1b5b3;--soft:#858d8d;--line:#343c3f;--line-strong:#697274;--accent:#9cc7d0;--accent-soft:#22383d}
-html.day{--paper:#f4f0e8;--paper-deep:#e9e2d6;--ink:#1d252d;--muted:#59616a;--soft:#7d827f;--line:#cfc7b9;--line-strong:#9b9488;--accent:#164d63;--accent-soft:#d7e3e4}
+/* Design tokens and self-hosted fonts. Keep one declaration per line. */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../assets/fonts/instrument-serif-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../assets/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/manrope-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/manrope-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/manrope-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('../assets/fonts/dm-mono-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --desk: #eae3d7;
+  --paper: #faf7f1;
+  --paper-deep: #f2ece1;
+  --paper-hover: #ece4d6;
+  --ink: #161e26;
+  --muted: #4a535c;
+  --soft: #6c747c;
+  --line: #ddd4c5;
+  --line-strong: #b4aa9a;
+  --accent: #145369;
+  --accent-soft: #e2eef2;
+  --gold: #8e6930;
+  --status-bg: #e1efe9;
+  --status-ink: #1b5c43;
+  --shelf-wood: #d7c7ae;
+  --shelf-top: #e3d6c1;
+  --shelf-edge: #b49d7e;
+  --shadow-book: 0 24px 60px -30px rgba(18, 25, 34, 0.24);
+  --shadow-card: 0 10px 26px -18px rgba(18, 25, 34, 0.2);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --max: 1140px;
+  --pad: clamp(18px, 4vw, 48px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+html.night {
+  --desk: #0b0e11;
+  --paper: #14191e;
+  --paper-deep: #1b2229;
+  --paper-hover: #212a33;
+  --ink: #f2efe9;
+  --muted: #bdc5cc;
+  --soft: #89949e;
+  --line: #28313a;
+  --line-strong: #495764;
+  --accent: #7cc4d6;
+  --accent-soft: #1a313b;
+  --gold: #d2aa68;
+  --status-bg: #173228;
+  --status-ink: #79d4b0;
+  --shelf-wood: #2a221a;
+  --shelf-top: #372d23;
+  --shelf-edge: #4c3e30;
+  --shadow-book: 0 28px 70px -28px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+}
+
+html.day {
+  --desk: #eae3d7;
+  --paper: #faf7f1;
+  --paper-deep: #f2ece1;
+  --paper-hover: #ece4d6;
+  --ink: #161e26;
+  --muted: #4a535c;
+  --soft: #6c747c;
+  --line: #ddd4c5;
+  --line-strong: #b4aa9a;
+  --accent: #145369;
+  --accent-soft: #e2eef2;
+  --gold: #8e6930;
+  --status-bg: #e1efe9;
+  --status-ink: #1b5c43;
+  --shelf-wood: #d7c7ae;
+  --shelf-top: #e3d6c1;
+  --shelf-edge: #b49d7e;
+  --shadow-book: 0 24px 60px -30px rgba(18, 25, 34, 0.24);
+  --shadow-card: 0 10px 26px -18px rgba(18, 25, 34, 0.2);
+}

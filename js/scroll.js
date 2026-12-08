@@ -1,3 +1,73 @@
-/* Scroll fallback keeps every page reachable without animation on narrow or reduced-motion displays. */
-(()=>{function render(){const d=PortfolioData.value;if(!d)return;document.body.classList.toggle('book-mode',innerWidth>1024&&!matchMedia('(prefers-reduced-motion: reduce)').matches);document.body.classList.toggle('scroll-mode',innerWidth<=1024||matchMedia('(prefers-reduced-motion: reduce)').matches);document.dispatchEvent(new Event('portfolio-layout-change'));const out=document.getElementById('scroll-content');if(!document.body.classList.contains('scroll-mode')){out.innerHTML='';return}const items=[{id:'preface',number:'P',title:'Preface',html:d.sections.preface},...d.chapters.map((c,i)=>({id:`chapter-${i+1}`,number:c.number,title:c.title,html:c.html})),{id:'chapter-6',number:'06',title:'Leadership and experience',html:d.sections.experience},{id:'chapter-7',number:'07',title:'Education and professional learning',html:d.sections.education},{id:'chapter-8',number:'08',title:'Recognition and competitions',html:d.sections.recognition},{id:'shelf',number:'',title:'Shelf',html:`<h3>Selected edition</h3><ul class="shelf-list shelf-selected shelf-feature">${d.shelf.selectedEdition.map(x=>`<li><strong>${x[0]}</strong></li>`).join('')}</ul><h3>Books that influenced me most</h3><ul class="shelf-list shelf-influenced">${d.shelf.influenced.map(x=>`<li><strong>${x[0]}</strong></li>`).join('')}</ul><details class="expanded-edition"><summary>Open expanded edition</summary><h3>Books</h3><ul class="shelf-list">${d.shelf.books.map(x=>`<li><strong>${x[0]}</strong></li>`).join('')}</ul><h3>Articles</h3><ul class="shelf-list">${d.shelf.articles.map(x=>`<li><strong>${x}</strong></li>`).join('')}</ul><h3>Other reading</h3><ul class="shelf-list">${d.shelf.others.map(x=>`<li><strong>${x[0]}</strong></li>`).join('')}</ul></details>`},{id:'contact',number:'C',title:'Colophon and Contact',html:d.sections.contact}];out.innerHTML=`<nav class="scroll-menu" aria-label="Chapter menu">${items.map(x=>`<a href="#${x.id}">${x.title}</a>`).join('')}</nav>`+items.map((x,i)=>`<section class="scroll-page" id="${x.id==='contact'?'contact-page':x.id}"><div class="running-head"><span>${x.number}</span><span>${x.title}</span></div><div class="chapter-title ${x.number?'':'no-number'}"><span class="chapter-num">${x.number}</span><h2>${x.title}</h2></div><div class="chapter-body">${x.html}</div></section>`).join('');const target=out.querySelector(`#${PortfolioRouter.current()}`);setTimeout(()=>target?.scrollIntoView(),100)}
-document.addEventListener('portfolio:data-ready',render);addEventListener('resize',render)})();
+/* Mobile and reduced-motion vertical scroll layout starting with the Cover and Contact hero. */
+(() => {
+  let lastScrollMode = null;
+
+  function render() {
+    const d = window.PortfolioData.value;
+    if (!d) return;
+    document.querySelector('.legacy-anchors')?.remove();
+
+    const bookMode =
+      window.innerWidth > 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollMode = !bookMode;
+
+    document.body.classList.toggle('book-mode', bookMode);
+    document.body.classList.toggle('scroll-mode', scrollMode);
+
+    if (lastScrollMode !== scrollMode) {
+      lastScrollMode = scrollMode;
+      document.dispatchEvent(new Event('portfolio-layout-change'));
+    }
+
+    const out = document.getElementById('scroll-content');
+    if (!scrollMode) {
+      out.innerHTML = '';
+      return;
+    }
+
+    const chapters = window.PortfolioViews.getChapters(d);
+    const jumpLinks = chapters.map((c) => `<a href="#${c.id}">${c.shortTitle}</a>`).join('');
+
+    out.innerHTML = `
+      <nav class="scroll-menu" aria-label="Section menu">${jumpLinks}</nav>
+      ${chapters.map((ch) => `
+        <section class="scroll-section ${ch.isCover ? 'cover-folio' : ''}" id="${ch.id}">
+          ${ch.isCover ? ch.render() : `
+            <div class="running-head">
+              <span>Chapter ${ch.number}</span>
+              <span>${ch.shortTitle}</span>
+            </div>
+            <header class="chapter-masthead">
+              <span class="chapter-index">${ch.number}</span>
+              <div>
+                <h2>${ch.title}</h2>
+                ${ch.lead ? `<p class="chapter-lead">${ch.lead}</p>` : ''}
+              </div>
+            </header>
+            <div class="chapter-body">${ch.render()}</div>
+          `}
+        </section>
+      `).join('')}
+    `;
+
+    window.PortfolioViews.bindShelfControls(out);
+    scrollToCurrent();
+  }
+
+  function scrollToCurrent() {
+    const out = document.getElementById('scroll-content');
+    if (!out || !document.body.classList.contains('scroll-mode')) return;
+    const resolved = window.PortfolioRouter.resolve();
+    window.PortfolioRouter.syncNav(resolved.page);
+    const targetId = resolved.anchor || resolved.page;
+    if (!targetId || targetId === 'home') return;
+    const target = out.querySelector(`#${CSS.escape(targetId)}`);
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+  }
+
+  document.addEventListener('portfolio:data-ready', render);
+  window.addEventListener('resize', render);
+  window.addEventListener('hashchange', scrollToCurrent);
+})();

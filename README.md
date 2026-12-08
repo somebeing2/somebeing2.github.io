@@ -1,13 +1,11 @@
 # Kevin Joseph: Working Draft
 
-Static GitHub Pages portfolio for Kevin Joseph, presented as a book experience titled **Kevin Joseph: Working Draft**. The site uses plain HTML, CSS and vanilla JavaScript with no build step, backend, API keys or CDN runtime dependencies.
+Static GitHub Pages portfolio for Kevin Joseph, presented as a tactile bound book and bookshelf titled **Kevin Joseph: Working Draft**. Built with plain HTML, CSS, and vanilla JavaScript — no build step, backend, API keys, or CDN runtime dependencies.
 
-## Editing
-All editable portfolio content lives in `data/content.json`. Presentation lives in the split files under `css/`; behavior lives in the split files under `js/`. Edit only the named file, preserve factual text and limitations, bump cache-busting `?v=` values on CSS or JS changes, then run `python3 check.py`.
+## Structure & Editing
+All editable portfolio content lives in `data/content.json`. Presentation lives under `css/` (`tokens.css`, `base.css`, `book.css`, `scroll.css`, `components.css`); behavior lives under `js/` (`data.js`, `router.js`, `book.js`, `scroll.js`, `quickview.js`, `search.js`, `theme.js`).
 
-Preview locally with `python3 -m http.server 8000` and open `http://localhost:8000`. Desktop widths use book mode with hash-routed pages. Widths at 1024px and below, or reduced-motion preferences, use the same content as one vertical scroll. Quick view and night reading are available in the header.
+- **Desktop (>1024px):** Tactile bound-folio book view with hash-routed chapters (`#home`, `#preface`, `#work`, `#experience`, `#education`, `#recognition`, `#shelf`), named Previous/Next chapter turning, keyboard arrow navigation, Quick view, and Dark/Light mode.
+- **Mobile (≤1024px) & Reduced Motion:** Full vertical reading mode starting with the Cover and Contact hero, followed by a sticky chapter jump bar and all chapters.
 
-## Content and design rules
-The portfolio preserves existing metrics, dates, links, organisation names, disclaimers and limitations. It uses self-hosted Instrument Serif, Manrope and DM Mono fonts in `assets/fonts`. The light paper theme is the default; night reading is an optional manual and system theme. Long details use native `<details>` panels. The original Umami analytics, structured data, canonical, social tags and favicons remain in `index.html`.
-
-See `AGENTS.md` for the complete file map, schema, hard constraints, and copy-paste prompts for future AI edits. The site deploys from `main` through GitHub Pages; make changes on a branch, verify desktop and mobile layouts, then merge after review.
+Preview locally with `python3 -m http.server 8000` and open `http://localhost:8000`. Run `python3 check.py` and bump `?v=` query strings whenever CSS, JS, or `content.json` changes. See `AGENTS.md` for the full JSON schema and editing rules.

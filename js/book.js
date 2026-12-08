@@ -1,4 +1,84 @@
-/* Render the JSON content into book pages. Existing HTML fragments remain verbatim in the data file. */
-(()=>{const shelfItems=(items)=>items.map(x=>`<li><strong>${x[0]}</strong></li>`).join('');const shelfMarkup=(d)=>`<section class="book-page shelf-page" id="shelf" data-page="S"><div class="running-head"><span>Shelf</span><span>Finished reading</span></div><div class="chapter-title shelf-heading"><div><h2>My reading</h2><p class="chapter-summary">A selected edition, followed by the complete list.</p></div></div><section class="shelf-section"><h3>Selected edition</h3><ul class="shelf-list shelf-selected shelf-feature">${shelfItems(d.shelf.selectedEdition)}</ul></section><section class="shelf-section"><h3>Books that influenced me most</h3><ul class="shelf-list shelf-influenced">${shelfItems(d.shelf.influenced)}</ul></section><details class="expanded-edition"><summary>Open expanded edition</summary><div class="expanded-grid"><section><h3>Books</h3><ul class="shelf-list">${shelfItems(d.shelf.books)}</ul></section><section><h3>Articles</h3><ul class="shelf-list">${d.shelf.articles.map(x=>`<li><strong>${x}</strong></li>`).join('')}</ul><h3>Other reading</h3><ul class="shelf-list">${shelfItems(d.shelf.others)}</ul></section></div></details></section>`;const pages=()=>{const d=PortfolioData.value;return [{id:'home',title:'Cover',render:`<section class="book-page cover" id="home" data-page="i"><span class="kicker">A portfolio in chapters</span><h1>${d.profile.title}</h1><p class="subtitle">${d.profile.subtitle}</p><p class="role">${d.profile.role}</p><div class="cover-actions"><a class="button button-primary" href="#contents">Open the book</a><button class="button button-quiet" id="coverQuick">Quick view</button><a class="button button-quiet" href="Kevin_Joseph_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Resume</a></div><p class="cover-fun"><span>Fun project</span> <a href="https://somebeing2.github.io/tenebrae/" target="_blank" rel="noopener noreferrer">Tenebrae <span aria-hidden="true">&#8599;</span></a></p><div class="stats"><div class="stat"><strong>10</strong><span>Global rank among 3.5M+ Unstop users, as of October 2026</span></div><div class="stat"><strong>21</strong><span>Top-3 finishes, including IIT Kharagpur, IIM Calcutta, IIM Udaipur and XLRI</span></div><div class="stat"><strong>58</strong><span>Finalist positions, including IIT Kharagpur, IIM Calcutta, IIM Udaipur and XLRI</span></div></div></section>`},{id:'contents',title:'Contents',render:`<section class="book-page" id="contents" data-page="ii"><form class="search-panel" id="searchForm"><input id="searchInput" type="search" placeholder="Search chapters and evidence" aria-label="Search chapters and evidence"><button class="button" type="submit">Search</button></form><div class="search-results" id="searchResults"></div><div class="running-head"><span>Kevin Joseph: Working Draft</span><span>Contents</span></div><h2>Contents</h2><div class="contents-list"><a href="#preface"><span class="chapter-num">P</span><span>Preface</span></a>${d.chapters.map((c,i)=>`<a href="#chapter-${i+1}"><span class="chapter-num">${c.number}</span><span>${c.title}</span></a>`).join('')}<a href="#chapter-6"><span class="chapter-num">06</span><span>Leadership and experience</span></a><a href="#chapter-7"><span class="chapter-num">07</span><span>Education and professional learning</span></a><a href="#chapter-8"><span class="chapter-num">08</span><span>Recognition and competitions</span></a><a href="#shelf"><span class="chapter-num">S</span><span>Shelf</span></a><a href="#contact"><span class="chapter-num">C</span><span>Colophon and Contact</span></a></div></section>`},{id:'preface',title:'Preface',render:`<section class="book-page" id="preface" data-page="1"><div class="running-head"><span>Preface</span><span>Working Draft</span></div><div class="chapter-title"><span class="chapter-num">P</span><div><h2>Preface</h2></div></div><div class="chapter-body">${d.sections.preface}</div></section>`},...d.chapters.map((c,i)=>({id:`chapter-${i+1}`,title:c.title,render:`<section class="book-page" id="chapter-${i+1}" data-page="${i+2}"><div class="running-head"><span>Chapter ${c.number}</span><span>${c.title}</span></div><div class="chapter-title"><span class="chapter-num">${c.number}</span><div><h2>${c.title}</h2><p class="chapter-summary">${c.summary}</p></div></div><div class="chapter-body">${c.html}</div></section>`})),{id:'chapter-6',title:'Experience and leadership',render:`<section class="book-page" id="chapter-6" data-page="7"><div class="running-head"><span>Chapter 06</span><span>Experience and leadership</span></div><div class="chapter-title"><span class="chapter-num">06</span><div><h2>Experience and leadership.</h2></div></div><div class="chapter-body">${d.sections.experience}</div></section>`},{id:'chapter-7',title:'Education and professional learning',render:`<section class="book-page" id="chapter-7" data-page="8"><div class="running-head"><span>Chapter 07</span><span>Education and professional learning</span></div><div class="chapter-title"><span class="chapter-num">07</span><div><h2>Education and professional learning</h2></div></div><div class="chapter-body">${d.sections.education}</div></section>`},{id:'chapter-8',title:'Recognition and competition record',render:`<section class="book-page" id="chapter-8" data-page="9"><div class="running-head"><span>Chapter 08</span><span>Recognition and competition record</span></div><div class="chapter-title"><span class="chapter-num">08</span><div><h2>Recognition and competition record</h2></div></div><div class="chapter-body">${d.sections.recognition}</div></section>`},{id:'shelf',title:'Shelf',render:shelfMarkup(d)},{id:'contact',title:'Colophon and Contact',render:`<section class="book-page" id="contact-page" data-page="C"><div class="running-head"><span>Colophon</span><span>Contact</span></div><div class="chapter-body">${d.sections.contact}</div></section>`}];};
-function render(){const d=PortfolioData.value;if(!d)return;document.querySelector('.legacy-anchors')?.remove();const root=document.getElementById('book');const bookMode=innerWidth>1024&&!matchMedia('(prefers-reduced-motion: reduce)').matches;if(!bookMode){root.innerHTML='';return}const all=pages();const current=PortfolioRouter.current();let idx=all.findIndex(x=>x.id===current);if(idx<0){const map={'work':'chapter-1','sql-studio':'chapter-1','finsight-project':'chapter-2','architect-project':'chapter-3','paytm-project':'chapter-4','aurora-project':'chapter-5','professional-learning':'chapter-7','additional-recognition':'chapter-8','outside-work':'preface'};idx=all.findIndex(x=>x.id===(map[current]||'home'))}root.innerHTML=all[idx].render+`<div class="chapter-nav">${idx?`<button data-go="${all[idx-1].id}">← Previous</button>`:'<span></span>'}${idx<all.length-1?`<button data-go="${all[idx+1].id}">Next →</button>`:'<span></span>'}</div>`;root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>PortfolioRouter.go(b.dataset.go));root.querySelector('#coverQuick')?.addEventListener('click',()=>document.getElementById('quickToggle').click());root.querySelector('#searchForm')?.addEventListener('submit',e=>{e.preventDefault();const q=root.querySelector('#searchInput').value.trim();root.querySelector('#searchResults').innerHTML=PortfolioSearch(q).map(x=>`<a href="#${x.id}">${x.title}</a>`).join('')||'<span class="meta-label">No matches</span>'});}
-document.addEventListener('portfolio:data-ready',render);document.addEventListener('portfolio-layout-change',render);window.addEventListener('hashchange',render);window.addEventListener('keydown',e=>{const buttons=[...document.querySelectorAll('[data-go]')];if(e.key==='ArrowRight')buttons.at(-1)?.click();if(e.key==='ArrowLeft')buttons[0]?.click()});})();
+/* Desktop book renderer: tactile bound folio pages with named chapter navigation and keyboard turning. */
+(() => {
+  const isBookMode = () =>
+    window.innerWidth > 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render() {
+    const d = window.PortfolioData.value;
+    if (!d) return;
+    document.querySelector('.legacy-anchors')?.remove();
+
+    const root = document.getElementById('book');
+    if (!isBookMode()) {
+      root.innerHTML = '';
+      return;
+    }
+
+    const chapters = window.PortfolioViews.getChapters(d);
+    const resolved = window.PortfolioRouter.resolve();
+    const idx = Math.max(0, chapters.findIndex((c) => c.id === resolved.page));
+    const ch = chapters[idx];
+    const prev = idx > 0 ? chapters[idx - 1] : null;
+    const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
+
+    window.PortfolioRouter.syncNav(ch.id);
+
+    const inner = ch.isCover
+      ? ch.render()
+      : `
+        <div class="running-head">
+          <span>Chapter ${ch.number}</span>
+          <span>${ch.shortTitle}</span>
+        </div>
+        <header class="chapter-masthead">
+          <span class="chapter-index">${ch.number}</span>
+          <div>
+            <h2>${ch.title}</h2>
+            ${ch.lead ? `<p class="chapter-lead">${ch.lead}</p>` : ''}
+          </div>
+        </header>
+        <div class="chapter-body">${ch.render()}</div>
+      `;
+
+    root.innerHTML = `
+      <article class="book-folio ${ch.isCover ? 'cover-folio' : ''}" id="${ch.id}">
+        ${inner}
+        <footer class="folio-footer" aria-label="Chapter navigation">
+          ${prev ? `<button class="folio-turn" type="button" data-go="${prev.id}">&larr; ${prev.shortTitle}</button>` : '<span></span>'}
+          <span class="folio-num">${String(idx + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}</span>
+          ${next ? `<button class="folio-turn folio-turn-next" type="button" data-go="${next.id}">${next.shortTitle} &rarr;</button>` : '<span></span>'}
+        </footer>
+      </article>
+    `;
+
+    root.querySelectorAll('[data-go]').forEach((btn) => {
+      btn.onclick = () => {
+        window.PortfolioRouter.go(btn.dataset.go);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    window.PortfolioViews.bindShelfControls(root);
+
+    if (resolved.anchor) {
+      const target = root.querySelector(`#${CSS.escape(resolved.anchor)}`);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }
+
+  document.addEventListener('portfolio:data-ready', render);
+  document.addEventListener('portfolio-layout-change', render);
+  window.addEventListener('hashchange', render);
+  window.addEventListener('keydown', (e) => {
+    if (!isBookMode()) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    const prev = document.querySelector('.folio-turn:not(.folio-turn-next)');
+    const next = document.querySelector('.folio-turn-next');
+    if (e.key === 'ArrowRight' && next) next.click();
+    if (e.key === 'ArrowLeft' && prev) prev.click();
+  });
+})();

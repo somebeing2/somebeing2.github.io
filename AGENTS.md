@@ -1,31 +1,37 @@
 # AGENTS.md
 
 ## Purpose
-This is Kevin Joseph's static GitHub Pages portfolio, presented as **Kevin Joseph: Working Draft**, a book-like interface for applied AI, analytics, business and data work. It deploys from the repository root with no build step.
+This is Kevin Joseph's static GitHub Pages portfolio, presented as **Kevin Joseph: Working Draft**, a tactile book-and-bookshelf portfolio for data science, business analytics, and applied AI work. It deploys directly from the repository root on `main` with no build step.
 
 ## File map
-- `index.html`: metadata, analytics, shell, legacy anchors and noscript fallback.
-- `data/content.json`: single editable content source. HTML fragments preserve the existing factual copy verbatim.
-- `css/tokens.css`: self-hosted fonts, colours, spacing and motion tokens.
-- `css/base.css`, `book.css`, `scroll.css`, `components.css`: small presentation modules. `style.css` is the compatibility import entry point.
-- `js/data.js`, `router.js`, `book.js`, `scroll.js`, `search.js`, `quickview.js`, `theme.js`: vanilla modules. `script.js` is the compatibility entry point.
-- `assets/`: existing PDFs, screenshots, diagram, icons and self-hosted fonts.
+- `index.html`: metadata, analytics (Umami), JSON-LD schema, sticky header, light/dark toggle, legacy anchors, and noscript fallback.
+- `data/content.json`: single clean structured JSON content source. All editable portfolio copy lives here.
+- `css/tokens.css`: self-hosted fonts (`Instrument Serif`, `Manrope`, `DM Mono`), light paper theme, dark mode, and warm wood bookshelf tokens.
+- `css/base.css`, `css/book.css`, `css/scroll.css`, `css/components.css`: modular stylesheets imported by `style.css`.
+- `js/data.js`, `js/router.js`, `js/book.js`, `js/scroll.js`, `js/search.js`, `js/quickview.js`, `js/theme.js`: vanilla ES modules. `script.js` is the compatibility entry point.
+- `assets/`: certificates (PDF), screenshots, architecture diagram (SVG), icons, and self-hosted fonts.
 
-## Content schema
-`content.json` contains `profile`, `sections` (`preface`, `work`, `experience`, `education`, `recognition`, `contact`), `chapters` with `number`, `id`, `title`, `summary`, and verbatim `html`, `contactEmail`, and `shelf`. The Shelf has `selectedEdition`, `influenced`, `books`, `articles`, and `others`; book entries are `[title, author]` arrays and article entries are title strings. All current Shelf entries are finished reading, the visible Shelf does not show author names, and the interface must not add personal notes. Example: `{ "number": "02", "id": "finsight-project", "title": "FinSight India", "summary": "Agentic financial research assistant", "html": "<article>...</article>" }`.
-
-The `experience` section is grouped into **Leadership and community** and **Industry, research and fellowships**. The `recognition` section groups Unstop into one card, keeps Beyond GDP beside it, and presents the competition record with an expandable **View selected competition results** panel. There is no Errata page or limitations section; preserve the individual project limitations inside their existing project details.
+## Content schema (`data/content.json`)
+- `profile`: cover page title, edition, subtitle, role, availability, email, resume URL, social links, and 3 headline stats. Contact and Resume live directly on the Cover (there is no separate Colophon/Contact chapter).
+- `preface`: `headline`, `paragraphs`, and 3 spacious `skillGroups` (`Data Science & Applied AI`, `Tools & Engineering`, `Business & Domain`).
+- `work`: `intro`, `githubUrl`, `featured` (SQL Studio with structured `metrics` and `blocks`), `projects` (FinSight India, Architect-WASM-IDE, VyaparVoice, AURORA), and `sideProject` (Tenebrae Rest).
+- `experience`: `groups` (`Leadership & Community` and `Industry, Research & Fellowships`). Mark only active items with `ongoing: true`; omit redundant `Completed` pills.
+- `education`: `degrees` (3 balanced cards) and `certifications` ordered by rigour and selectivity.
+- `recognition`: `highlights` (Unstop and Beyond GDP Youth Network side by side) and `competitions` (Nothing Essentials Playground Top 50 Global spotlight + direct visible results ledger).
+- `shelf`: `influenced` (6 core volumes rendered as tactile standing books on a wood shelf ledge; excludes `Same as Ever`), `selectedReading` (mixed books and articles), and the full archive (`books`, `articles`, `others`) inside an expandable, filterable Complete Library drawer.
 
 ## Design and hard constraints
-Use plain HTML, CSS and vanilla JavaScript only. Do not add frameworks, bundlers, CDN dependencies, APIs, secrets, emojis, em dashes, invented metrics, testimonials or visible placeholder content. Preserve every factual statement, number, date, caveat, disclaimer, link, analytics identifier, structured-data field and legacy anchor. Use Instrument Serif, Manrope and DM Mono from `assets/fonts`. Keep the paper theme light by default with night reading available manually. Keep source files compact and keep one declaration per CSS line. Use `<details>` for long detail panels and preserve keyboard access, focus states, semantic headings, alt text and the skip link. Do not add the excluded novel titles, the DTT course requirement note, The Day 1 Mentality, personal reading notes, or invented reading commentary to the Shelf.
-
-Use consistent third person such as **Kevin built** for authored project work. Do not switch between first and third person. Use neutral factual wording for institutional responsibilities where ownership is not the point. The chapter wrapper already renders the page title, so do not add a second visible section heading or project-card title inside a chapter body; keep only the short summary paragraph. Contact action buttons should hug their labels instead of stretching to the grid row height. Body copy stays sans-serif and is capped near 72 characters per line, while cards and grids may use the full chapter width. Prefer natural card heights over stretching short cards to match the tallest card. Do not add decorative section symbols such as `§` or a standalone shelf letter. The visible Shelf shows titles only, with no authors or personal notes. The selected edition uses numbered cards; the influenced list and expanded edition remain plain lists. A small supplied **Fun project** link to Tenebrae appears on the cover and in the preface; do not invent a description for it.
+- Plain HTML, CSS, and vanilla JavaScript only. No frameworks, bundlers, CDN runtime dependencies, APIs, secrets, emojis, em dashes in `index.html`, invented metrics, or testimonials.
+- Preserve every factual statement, date, caveat, disclaimer (including VyaparVoice's independent-project Paytm disclaimer), link, analytics ID, structured-data field, and legacy hash anchor.
+- Use clean artifact-first project prose; avoid repeating "Kevin built" or "I built" across project cards.
+- Keep the light archival paper theme as the default with a standard **Dark** / **Light** toggle in the header.
+- Visible Shelf shows titles only — no author names, no personal notes, no course-requirement annotations, and none of the excluded novel titles or `The Day 1 Mentality`.
+- Keep source files clean, readable, and editable by future LLMs. Keep one declaration per CSS line in `css/tokens.css`.
 
 ## How to ask an AI to edit this site
-1. **Change text:** `Edit only data/content.json. Change [exact field] to [exact replacement]. Preserve all other text, numbers, dates, links, caveats and disclaimers. Return the full file.`
-2. **Add a project:** `Edit only data/content.json. Add one chapter using the existing schema. Use only the supplied factual copy, links, tags and limitations. Return the full file.`
-3. **Change the theme:** `Edit only css/tokens.css. Change the named colour or spacing tokens while preserving WCAG AA contrast, font declarations, one declaration per line and all existing token names. Return the full file.`
-4. **Edit the Shelf:** `Edit only data/content.json. Add, remove or reorder only supplied finished-reading titles in the shelf fields. Do not add personal notes, course requirements, excluded titles, The Day 1 Mentality, or invented authors. Preserve the selectedEdition, influenced, books, articles and others schema. Return the full file.`
-5. **Edit recognition or experience:** `Edit only the relevant section in data/content.json. Preserve the grouped card structure, existing numbers, dates, institution names, links and caveats. Do not add a new claim or split the Unstop items back into separate cards. Return the full file.`
+1. **Change text:** `Edit only data/content.json. Update [exact field] to [exact replacement]. Preserve all other facts, numbers, dates, links, and disclaimers.`
+2. **Add a project:** `Edit only data/content.json. Add one entry to work.projects matching the existing schema using only supplied facts, links, tags, and caveats.`
+3. **Change the theme:** `Edit only css/tokens.css. Update colour tokens while maintaining WCAG AA contrast in both light and dark modes.`
+4. **Edit the Bookshelf:** `Edit only data/content.json under shelf. Add, remove, or reorder supplied titles only; keep author names hidden and never add personal notes or excluded titles.`
 
-Run `python3 check.py` and preview with `python3 -m http.server 8000`. Bump every `?v=` string whenever a CSS or JS file changes. Work on a branch, open a pull request, and merge to `main` only after the static checks and a desktop/mobile visual review pass.
+Run `python3 check.py` and `node --check script.js js/*.js`, preview locally with `python3 -m http.server 8000`, and bump `?v=` strings whenever CSS, JS, or `content.json` changes. Work on a branch, open a PR, verify desktop and mobile visuals in both Light and Dark modes, and merge to `main`.
