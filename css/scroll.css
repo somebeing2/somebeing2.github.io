@@ -1,2 +1,76 @@
-/* Scroll fallback: the same rendered chapters become one accessible vertical document. */
-body.scroll-mode #book{display:none}body.scroll-mode #scroll-content{display:block}.scroll-page{padding:60px 0;border-bottom:1px solid var(--line)}.scroll-page .chapter-body{max-width:78ch}.scroll-page .chapter-title{margin-bottom:24px}.scroll-menu{position:sticky;top:72px;z-index:4;display:flex;gap:14px;overflow:auto;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--line);font:10px var(--mono);white-space:nowrap}.scroll-menu a{color:var(--muted)}.scroll-menu a:hover{color:var(--accent)}@media(min-width:1025px){#scroll-content{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.book-mode #book{display:none}body.book-mode #scroll-content{display:block}}
+/* Mobile and reduced-motion scroll layout using the exact same section content. */
+body.scroll-mode #book {
+  display: none;
+}
+
+body.scroll-mode #scroll-content {
+  display: block;
+}
+
+.scroll-menu {
+  position: sticky;
+  top: 68px;
+  z-index: 12;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 11px 18px;
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--line);
+  font: 10px var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.scroll-menu a {
+  color: var(--muted);
+}
+
+.scroll-menu a:hover {
+  color: var(--accent);
+}
+
+.scroll-section {
+  padding: 36px 18px 44px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.scroll-section .running-head {
+  margin-bottom: 20px;
+}
+
+.scroll-section .chapter-masthead {
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.scroll-section .cover-grid {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.scroll-section .cover-stats {
+  grid-template-columns: 1fr;
+  margin-top: 26px;
+}
+
+@media (min-width: 1025px) {
+  #scroll-content {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body.book-mode #book {
+    display: none;
+  }
+  body.book-mode #scroll-content {
+    display: block;
+  }
+}

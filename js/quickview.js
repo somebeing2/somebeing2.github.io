@@ -1,2 +1,49 @@
-/* Quick view is a dense, one-click summary that bypasses page turning. */
-(()=>{document.addEventListener('portfolio:data-ready',()=>{const panel=document.getElementById('quickview'),toggle=document.getElementById('quickToggle');const close=()=>{panel.hidden=true};toggle.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){panel.innerHTML=`<h2>Quick view</h2><p>${PortfolioData.value.profile.role}</p><div class="quickview-grid"><div><strong>25.9% to 83.0%</strong><small>SQL Studio execution accuracy</small></div><div><strong>21</strong><small>Top-3 finishes</small></div><div><strong>58</strong><small>Finalist positions</small></div></div><p class="meta-label">Skills and domain knowledge</p><p>Python, SQL, R, Power BI, MS Excel, Data Science, Data Analytics, Statistics, Business Analytics, Data Engineering, Applied AI, Generative AI, RAG and LLM Tooling.</p><div class="project-links"><a href="Kevin_Joseph_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Resume</a><a href="https://github.com/somebeing2" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:${PortfolioData.value.contactEmail}">Email</a></div>`}};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})})();
+/* One-click recruiter snapshot dialog. */
+(() => {
+  document.addEventListener('portfolio:data-ready', () => {
+    const panel = document.getElementById('quickview');
+    const toggle = document.getElementById('quickToggle');
+    if (!panel || !toggle) return;
+
+    const close = () => {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    const open = () => {
+      const d = window.PortfolioData.value;
+      const p = d.profile;
+      panel.innerHTML = `
+        <div class="quickview-top">
+          <h2>Quick view</h2>
+          <button class="quickview-close" type="button" id="quickClose" aria-label="Close quick view">Close</button>
+        </div>
+        <p class="quickview-role">${p.role}</p>
+        <div class="quickview-grid">
+          <div><strong>25.9% → 83.0%</strong><small>SQL Studio accuracy</small></div>
+          <div><strong>#10 Global</strong><small>3.5M+ Unstop users</small></div>
+          <div><strong>21 / 58</strong><small>Top-3 / Finalists</small></div>
+        </div>
+        <span class="meta-label">Core Stack</span>
+        <p class="quickview-skills">Python, SQL, R, Power BI, Tableau, MS Excel, Data Science, Business Analytics, Data Engineering, Applied &amp; Generative AI, RAG and LLM Evaluation.</p>
+        <div class="project-links">
+          <a class="inline-link" href="${p.resumeUrl}" target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
+          <a class="inline-link" href="mailto:${p.email}">Email &#8599;</a>
+          <a class="inline-link" href="https://github.com/somebeing2" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <a class="inline-link" href="https://www.linkedin.com/in/kevin-joseph-in/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        </div>
+      `;
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      panel.querySelector('#quickClose').onclick = close;
+    };
+
+    toggle.onclick = () => (panel.hidden ? open() : close());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) close();
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) close();
+    });
+  });
+})();
