@@ -1,1 +1,52 @@
-FULL_CONTENT_PLACEHOLDER
+{
+  "profile": {
+    "name": "Kevin Joseph",
+    "title": "Kevin Joseph",
+    "edition": "Portfolio · 2026",
+    "subtitle": "Applied AI, data science, and business analytics, with the evidence and limitations intact.",
+    "role": "MBA Candidate in Business Analytics · CHRIST (Deemed to be University), Bengaluru",
+    "availability": "Open to full-time Business Analyst, Data Analyst, Junior Data Scientist, Applied AI/ML, and Data Engineer roles across BFSI and other sectors.",
+    "resumeUrl": "Kevin_Joseph_Resume_2026.pdf",
+    "email": "kevin.joseph@mba.christuniversity.in",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/kevin-joseph-in/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/somebeing2"
+      },
+      {
+        "label": "Unstop",
+        "url": "https://unstop.com/u/kevinjos5033"
+      },
+      {
+        "label": "alphaXiv",
+        "url": "https://www.alphaxiv.org/@kevin-joseph-2"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/jo86747664"
+      }
+    ],
+    "stats": [
+      {
+        "value": "#10",
+        "label": "Unstop Global Rank",
+        "detail": "Among 3.8M+ users, Management Rank 4, CHRIST Rank 1 (Oct 2026)"
+      },
+      {
+        "value": "21",
+        "label": "Top-3 Finishes",
+        "detail": "National competitions including IIT Kharagpur, IIM Calcutta, IIM Udaipur and XLRI"
+      },
+      {
+        "value": "58",
+        "label": "Finalist Positions",
+        "detail": "Across IIT Kharagpur, IIM Calcutta, IIM Udaipur, XLRI, Nothing Global and Paytm AI"
+      }
+    ],
+    "headshot": "assets/kevin-joseph-headshot.jpeg"
+  }
+}
