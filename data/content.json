@@ -619,7 +619,8 @@
       ],
       [
         "Siddhartha",
-        "Herman Hesse"
+        "Herman Hesse",
+        "https://www.gutenberg.org/ebooks/2500"
       ],
       [
         "Even A Stone Buddha Can Talk",
@@ -643,7 +644,8 @@
       ],
       [
         "The Almanack of Naval Ravikant",
-        ""
+        "",
+        "https://www.navalmanack.com/"
       ],
       [
         "Barking Up The Wrong Tree",
@@ -743,7 +745,8 @@
       ],
       [
         "Hacker Laws",
-        "Dave Kerr"
+        "Dave Kerr",
+        "https://github.com/dwmkerr/hacker-laws"
       ],
       [
         "The Art of Being Alone",
@@ -807,9 +810,15 @@
       ]
     ],
     "articles": [
-      "Farnam Street Articles",
+      [
+        "Farnam Street Articles",
+        "https://fs.blog/"
+      ],
       "Morgan Housel's Articles on Collab Fund Blog",
-      "The Usefulness of Useless Knowledge",
+      [
+        "The Usefulness of Useless Knowledge",
+        "https://www.ias.edu/ideas/usefulness-useless-knowledge"
+      ],
       "The Real Lessons from Kodak's Decline",
       "Searching for Outliers",
       "Mathematics without Mathematicians"

@@ -267,8 +267,8 @@
   const renderShelf = (d) => {
     const sh = d.shelf;
     const allItems = [
-      ...sh.books.map((b) => ({ title: b[0], type: 'Book', key: 'books' })),
-      ...sh.articles.map((a) => ({ title: a, type: 'Article', key: 'articles' })),
+      ...sh.books.map((b) => ({ title: b[0], type: 'Book', key: 'books', url: b[2] })),
+      ...sh.articles.map((a) => Array.isArray(a) ? { title: a[0], type: 'Article', key: 'articles', url: a[1] } : { title: a, type: 'Article', key: 'articles' }),
       ...sh.others.map((o) => ({ title: o[0], type: 'Other', key: 'others' }))
     ];
     return `
@@ -282,7 +282,7 @@
             ${sh.influenced.map((b, i) => `
               <li class="book-volume">
                 <span class="book-volume-num">0${i + 1}</span>
-                <strong class="book-volume-title">${esc(b[0])}</strong>
+                <strong class="book-volume-title">${b[2] ? `<a href="${esc(b[2])}" target="_blank" rel="noopener">${esc(b[0])}</a>` : esc(b[0])}</strong>
               </li>
             `).join('')}
           </ul>
@@ -323,7 +323,7 @@
           <ul class="library-list">
             ${allItems.map((item) => `
               <li data-kind="${item.key}" data-title="${esc(item.title.toLowerCase())}">
-                <span>${esc(item.title)}</span>
+                <span>${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>` : esc(item.title)}</span>
                 <small>${esc(item.type)}</small>
               </li>
             `).join('')}
