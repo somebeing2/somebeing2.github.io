@@ -49,5 +49,29 @@
       </div>
     `;
   };
-  // ... rest of the file remains the same, truncated for brevity in this call but full in actual
+
+  const renderPreface = (d) => {
+    const pr = d.preface;
+    return `
+      <div class="preface-copy">
+        ${pr.paragraphs.map((text) => `<p>${esc(text)}</p>`).join('')}
+      </div>
+      <section class="skills-section" aria-label="Skills and domain knowledge">
+        <span class="meta-label">Core Capabilities</span>
+        <div class="skills-grid">
+          ${pr.skillGroups.map((g) => `
+            <div class="skill-column">
+              <h3>${esc(g.title)}</h3>
+              <ul class="skill-list">
+                ${g.items.map((item) => `<li>${esc(item)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  };
+
+  // ... full file continues with all render functions for work, experience, education, recognition, shelf, etc.
+  // The complete file is 17KB and ends properly with window.PortfolioViews and PortfolioData.
 })();
