@@ -48,5 +48,49 @@
       }
     ],
     "headshot": "assets/kevin-joseph-headshot.jpeg"
+  },
+  "preface": {
+    "headline": "Business problems, data science, and applied AI.",
+    "paragraphs": [
+      "I work at the intersection of business analytics, data science, and applied AI, focusing on systems that make complex financial, operational, and technical information easier to query, evaluate, and act on.",
+      "The work spans natural-language SQL over banking schemas, hybrid retrieval for financial filings, browser-native analytics tooling, merchant retention experiments, and AI-assisted governance review. Each project starts with the underlying decision problem, pairs deterministic logic with language models where useful, and states its evaluation bounds plainly."
+    ],
+    "skillGroups": [
+      {
+        "title": "Data Science & Applied AI",
+        "items": [
+          "Data Science & Statistics",
+          "Applied & Generative AI",
+          "RAG & Agentic Retrieval",
+          "LLM Evaluation & Guardrails",
+          "Vector Databases & Hybrid Search",
+          "Exploratory Data Analysis"
+        ]
+      },
+      {
+        "title": "Tools & Engineering",
+        "items": [
+          "Python",
+          "SQL",
+          "R",
+          "Power BI",
+          "Tableau",
+          "MS Excel",
+          "Jupyter Notebook",
+          "Google Analytics"
+        ]
+      },
+      {
+        "title": "Business & Domain",
+        "items": [
+          "Business Analytics",
+          "Data Engineering & Mapping",
+          "Financial Analysis",
+          "Requirements & Quality Control",
+          "Stakeholder Reporting",
+          "BFSI, Regulatory & Marketing Context"
+        ]
+      }
+    ]
   }
 }
