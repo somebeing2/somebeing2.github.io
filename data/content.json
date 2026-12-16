@@ -501,6 +501,10 @@
   "shelf": {
     "influenced": [
       [
+        "Attitude is Everything",
+        "Jeff Keller"
+      ],
+      [
         "Jonathan Livingston Seagull",
         "Richard Bach"
       ],
@@ -606,15 +610,18 @@
       ],
       [
         "The Art of War",
-        "Sun Tzu"
+        "Sun Tzu",
+        "https://www.gutenberg.org/ebooks/17405"
       ],
       [
         "The Prophet",
-        "Kahlil Gibran"
+        "Kahlil Gibran",
+        "https://www.gutenberg.org/ebooks/58585"
       ],
       [
         "The Bible",
-        ""
+        "",
+        "https://www.gutenberg.org/ebooks/8300"
       ],
       [
         "Siddhartha",
