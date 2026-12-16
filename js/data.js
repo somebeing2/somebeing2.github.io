@@ -11,6 +11,7 @@
       </div>
       <div class="cover-grid">
         <div>
+          ${p.headshot ? `<img class="cover-headshot" src="${esc(p.headshot)}" alt="${esc(p.name)}">` : ''}
           <h1 class="cover-title">${esc(p.title)}</h1>
           <p class="cover-subtitle">${esc(p.subtitle)}</p>
           <p class="cover-role">${esc(p.role)}</p>
