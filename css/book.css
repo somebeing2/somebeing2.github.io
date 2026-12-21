@@ -328,3 +328,87 @@ html.night .book-folio::before {
     transform: none;
   }
 }
+
+/* ---------- Presence ---------- */
+@keyframes cover-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cover-title,
+.cover-subtitle,
+.cover-role,
+.cover-contact-box,
+.cover-stats,
+.cover-chapters-strip {
+  animation: cover-rise 0.7s var(--ease) both;
+}
+.cover-title { animation-delay: 0.05s; }
+.cover-subtitle { animation-delay: 0.12s; }
+.cover-role { animation-delay: 0.18s; }
+.cover-contact-box { animation-delay: 0.22s; }
+.cover-stats { animation-delay: 0.28s; }
+.cover-chapters-strip { animation-delay: 0.34s; }
+
+.cover-title {
+  background: linear-gradient(180deg, var(--ink) 60%, color-mix(in srgb, var(--ink) 70%, var(--accent)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.night .cover-title {
+  background: linear-gradient(180deg, var(--ink) 40%, color-mix(in srgb, var(--accent) 55%, var(--ink)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.cover-edition {
+  position: relative;
+}
+.cover-edition::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: pulse-dot 2.4s ease-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.stat-value {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+}
+
+.cover-chapters-strip a {
+  transition: color 0.18s ease;
+}
+.cover-chapters-strip a:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-title,
+  .cover-subtitle,
+  .cover-role,
+  .cover-contact-box,
+  .cover-stats,
+  .cover-chapters-strip,
+  .cover-edition::before {
+    animation: none !important;
+  }
+  .cover-title {
+    background: none;
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+  }
+}
