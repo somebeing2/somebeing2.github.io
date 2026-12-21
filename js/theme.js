@@ -29,11 +29,19 @@
       if (meta) meta.content = isDark ? '#0b0e11' : '#eae3d7';
     };
 
+    // Default to dark; honor saved preference if present
+    const saved = localStorage.getItem('theme');
+    const isDark = saved ? saved === 'night' : true;
+    document.documentElement.classList.toggle('night', isDark);
+    document.documentElement.classList.toggle('day', !isDark);
+    syncLabel(isDark);
+
     theme.onclick = () => {
-      const isDark = !document.documentElement.classList.contains('night');
-      document.documentElement.classList.toggle('night', isDark);
-      document.documentElement.classList.toggle('day', !isDark);
-      syncLabel(isDark);
+      const nowDark = !document.documentElement.classList.contains('night');
+      document.documentElement.classList.toggle('night', nowDark);
+      document.documentElement.classList.toggle('day', !nowDark);
+      localStorage.setItem('theme', nowDark ? 'night' : 'day');
+      syncLabel(nowDark);
     };
   }
 
