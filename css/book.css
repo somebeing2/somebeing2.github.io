@@ -412,3 +412,101 @@ html.night .cover-title {
     -webkit-text-fill-color: var(--ink);
   }
 }
+
+/* ---------- Chapter presence (all pages) ---------- */
+.book-folio:not(.cover-folio) .chapter-masthead,
+.book-folio:not(.cover-folio) .chapter-lead,
+.book-folio:not(.cover-folio) .preface-copy,
+.book-folio:not(.cover-folio) .skills-section,
+.book-folio:not(.cover-folio) .featured-case,
+.book-folio:not(.cover-folio) .exp-group,
+.book-folio:not(.cover-folio) .edu-grid,
+.book-folio:not(.cover-folio) .certs-section,
+.book-folio:not(.cover-folio) .recognition-spotlight,
+.book-folio:not(.cover-folio) .projects-stack {
+  animation: cover-rise 0.65s var(--ease) both;
+}
+
+.book-folio:not(.cover-folio) .chapter-masthead { animation-delay: 0.04s; }
+.book-folio:not(.cover-folio) .chapter-lead { animation-delay: 0.1s; }
+.book-folio:not(.cover-folio) .preface-copy { animation-delay: 0.14s; }
+.book-folio:not(.cover-folio) .skills-section { animation-delay: 0.2s; }
+.book-folio:not(.cover-folio) .featured-case { animation-delay: 0.12s; }
+
+.book-folio:not(.cover-folio) .project-card,
+.book-folio:not(.cover-folio) .exp-card,
+.book-folio:not(.cover-folio) .edu-card,
+.book-folio:not(.cover-folio) .cert-card,
+.book-folio:not(.cover-folio) .skill-column {
+  animation: cover-rise 0.5s var(--ease) both;
+}
+
+.project-card:nth-child(1),
+.exp-card:nth-child(1),
+.edu-card:nth-child(1),
+.cert-card:nth-child(1),
+.skill-column:nth-child(1) { animation-delay: 0.06s; }
+
+.project-card:nth-child(2),
+.exp-card:nth-child(2),
+.edu-card:nth-child(2),
+.cert-card:nth-child(2),
+.skill-column:nth-child(2) { animation-delay: 0.12s; }
+
+.project-card:nth-child(3),
+.exp-card:nth-child(3),
+.edu-card:nth-child(3),
+.cert-card:nth-child(3),
+.skill-column:nth-child(3) { animation-delay: 0.18s; }
+
+.project-card:nth-child(4),
+.exp-card:nth-child(4),
+.edu-card:nth-child(4),
+.cert-card:nth-child(4) { animation-delay: 0.24s; }
+
+.project-card:nth-child(5),
+.exp-card:nth-child(5) { animation-delay: 0.3s; }
+
+.project-card:nth-child(n+6),
+.exp-card:nth-child(n+6) { animation-delay: 0.36s; }
+
+/* Soft hover lift on chapter cards */
+.project-card,
+.exp-card,
+.edu-card,
+.cert-card {
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background-color 0.2s ease;
+}
+.project-card:hover,
+.exp-card:hover,
+.edu-card:hover,
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-folio:not(.cover-folio) .chapter-masthead,
+  .book-folio:not(.cover-folio) .chapter-lead,
+  .book-folio:not(.cover-folio) .preface-copy,
+  .book-folio:not(.cover-folio) .skills-section,
+  .book-folio:not(.cover-folio) .featured-case,
+  .book-folio:not(.cover-folio) .exp-group,
+  .book-folio:not(.cover-folio) .edu-grid,
+  .book-folio:not(.cover-folio) .certs-section,
+  .book-folio:not(.cover-folio) .recognition-spotlight,
+  .book-folio:not(.cover-folio) .projects-stack,
+  .book-folio:not(.cover-folio) .project-card,
+  .book-folio:not(.cover-folio) .exp-card,
+  .book-folio:not(.cover-folio) .edu-card,
+  .book-folio:not(.cover-folio) .cert-card,
+  .book-folio:not(.cover-folio) .skill-column {
+    animation: none !important;
+  }
+  .project-card:hover,
+  .exp-card:hover,
+  .edu-card:hover,
+  .cert-card:hover {
+    transform: none;
+  }
+}
