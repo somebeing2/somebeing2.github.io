@@ -5,7 +5,10 @@ body.book-mode #scroll-content {
 
 .book-folio {
   position: relative;
-  background: var(--paper);
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(900px 500px at 100% 100%, rgba(142, 105, 48, 0.04), transparent 60%),
+    var(--paper);
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: clamp(32px, 4.5vw, 56px) clamp(28px, 5vw, 68px) clamp(28px, 4vw, 44px);
@@ -19,12 +22,37 @@ body.book-mode #scroll-content {
   animation: folioTurn .28s var(--ease);
 }
 
+.book-folio::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0.045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+
+.book-folio > * {
+  position: relative;
+  z-index: 1;
+}
+
 html.night .book-folio {
+  background:
+    radial-gradient(1000px 500px at 15% 0%, rgba(255, 255, 255, 0.03), transparent 50%),
+    var(--paper);
   box-shadow:
     inset 18px 0 30px -18px rgba(0, 0, 0, 0.5),
     5px 0 0 -1px var(--paper-deep),
     6px 0 0 -1px var(--line),
     var(--shadow-book);
+}
+
+html.night .book-folio::before {
+  opacity: 0.22;
+  mix-blend-mode: overlay;
 }
 
 @keyframes folioTurn {
@@ -137,7 +165,8 @@ html.night .book-folio {
   padding: 22px 24px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
-  background: var(--paper-deep);
+  background: color-mix(in srgb, var(--paper-deep) 88%, white);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .cover-contact-label {
@@ -189,17 +218,24 @@ html.night .book-folio {
   margin-top: 40px;
   background: var(--line);
   border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
 }
 
 .stat-cell {
   padding: 22px 24px;
-  background: var(--paper-deep);
+  background: color-mix(in srgb, var(--paper-deep) 92%, white);
+  transition: background-color 0.2s ease;
+}
+
+.stat-cell:hover {
+  background: var(--paper-hover);
 }
 
 .stat-value {
   display: block;
   font: clamp(2.1rem, 3.5vw, 2.9rem)/1 var(--serif);
   color: var(--ink);
+  letter-spacing: -0.02em;
 }
 
 .stat-label {
@@ -239,6 +275,7 @@ html.night .book-folio {
 .cover-chapters-strip a {
   font-size: .9rem;
   color: var(--ink);
+  position: relative;
 }
 
 .cover-chapters-strip a:hover {
@@ -265,10 +302,12 @@ html.night .book-folio {
   text-transform: uppercase;
   color: var(--accent);
   padding: 6px 0;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .folio-turn:hover {
   color: var(--ink);
+  transform: translateX(2px);
 }
 
 .folio-turn-next {
@@ -284,5 +323,8 @@ html.night .book-folio {
 @media (prefers-reduced-motion: reduce) {
   .book-folio {
     animation: none;
+  }
+  .folio-turn:hover {
+    transform: none;
   }
 }
