@@ -51,7 +51,7 @@
   "preface": {
     "headline": "Business analytics and applied AI for BFSI.",
     "paragraphs": [
-      "I build systems that let people ask banking schemas, filings, and operational data a plain question and get a checkable answer. Most of that work is retrieval, SQL, and evaluation. Language models come in only where they earn their place.",
+      "I build systems that let people ask banking schemas, filings, and operational data a plain question and get a checkable answer. Most of that work is retrieval, SQL, and evaluation.",
       "The work spans natural-language SQL over banking schemas, hybrid retrieval for financial filings, browser-native analytics tooling, merchant retention experiments, and AI-assisted governance review. Each project starts with the underlying decision problem, pairs deterministic logic with language models where useful, and states its evaluation bounds plainly."
     ],
     "skillGroups": [
