@@ -957,11 +957,12 @@ details.deep[open] > summary::before { content: "− "; }
 }
 .contact-panel h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
 .email-line {
-  margin-top: 14px;
+  margin-top: 0;
   color: var(--ink);
   font-size: 1.05rem;
   word-break: break-word;
 }
+.email-line a { color: var(--ink); }
 
 .site-footer {
   max-width: var(--max);
