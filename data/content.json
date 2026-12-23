@@ -3,9 +3,9 @@
     "name": "Kevin Joseph",
     "title": "Kevin Joseph",
     "edition": "Portfolio · 2026",
-    "subtitle": "Applied AI, data science, and business analytics, with the evidence and limitations intact.",
+    "subtitle": "Business analytics and applied AI for BFSI.",
     "role": "MBA Candidate in Business Analytics · CHRIST (Deemed to be University), Bengaluru",
-    "availability": "Open to full-time Business Analyst, Data Analyst, Junior Data Scientist, Applied AI/ML, and Data Engineer roles across BFSI and other sectors.",
+    "availability": "Open to full-time Business Analytics, Data Analytics, and Applied AI roles in BFSI and FinTech.",
     "resumeUrl": "Kevin_Joseph_Resume_2026.pdf",
     "email": "kevin.joseph@mba.christuniversity.in",
     "links": [
@@ -49,9 +49,9 @@
     ]
   },
   "preface": {
-    "headline": "Business problems, data science, and applied AI.",
+    "headline": "Business analytics and applied AI for BFSI.",
     "paragraphs": [
-      "I work at the intersection of business analytics, data science, and applied AI, focusing on systems that make complex financial, operational, and technical information easier to query, evaluate, and act on.",
+      "I build systems that let people ask banking schemas, filings, and operational data a plain question and get a checkable answer. Most of that work is retrieval, SQL, and evaluation. Language models come in only where they earn their place.",
       "The work spans natural-language SQL over banking schemas, hybrid retrieval for financial filings, browser-native analytics tooling, merchant retention experiments, and AI-assisted governance review. Each project starts with the underlying decision problem, pairs deterministic logic with language models where useful, and states its evaluation bounds plainly."
     ],
     "skillGroups": [
