@@ -26,9 +26,10 @@
   <meta name="twitter:image:alt" content="Kevin Joseph. Bridging business, data and technology.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kevin Joseph","jobTitle":"MBA Candidate in Business Analytics","url":"https://somebeing2.github.io/","sameAs":["https://www.linkedin.com/in/kevin-joseph-in/","https://github.com/somebeing2","https://unstop.com/u/kevinjos5033","https://unstop.com/awards/u/kevin-joseph-4446196/2026"]}</script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="2df13d9d-c653-4270-991f-da9254936a3a"></script>
-  <link rel="stylesheet" href="style.css?v=20261223e">
+  <link rel="stylesheet" href="style.css?v=20261223f">
 </head>
 <body>
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">KJ</span><span>Kevin Joseph</span></a>
@@ -64,9 +65,16 @@
           <a class="btn" href="mailto:kevin.joseph@mba.christuniversity.in">Email</a>
         </div>
       </div>
-      <aside class="hero-aside" aria-label="Current role and contact">
-        <h2>Now</h2>
-        <p>MBA candidate in Business Analytics at CHRIST (Deemed to be University), Bengaluru. Open to full-time Business Analytics, Data Analytics, and Applied AI roles in BFSI and FinTech.</p>
+      <div class="hero-stage" aria-label="Interactive map of applied systems">
+        <canvas id="schemaCanvas" width="640" height="520" role="img" aria-label="Draggable 3D constellation of the Finacle schema graph, hybrid RAG retrieval, and browser-native WASM systems"></canvas>
+        <p class="hero-hint">Drag to orbit · Hover a cluster</p>
+        <div class="cluster-label" id="clusterLabel" hidden></div>
+        <noscript>
+          <p class="hero-fallback">Finacle Schema Graph: 168 validated tables and 6,000 columns. Hybrid RAG Retrieval: BM25, vector search, and page citations. Browser-Native WASM: Architect IDE.</p>
+        </noscript>
+      </div>
+      <div class="now-strip" aria-label="Current role and contact">
+        <p><span class="kicker">Now</span> MBA candidate in Business Analytics at CHRIST (Deemed to be University), Bengaluru. Open to full-time Business Analytics, Data Analytics, and Applied AI roles in BFSI and FinTech.</p>
         <div class="social-row">
           <a href="https://www.linkedin.com/in/kevin-joseph-in/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/somebeing2" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -74,7 +82,7 @@
           <a href="https://www.alphaxiv.org/@kevin-joseph-2" target="_blank" rel="noopener noreferrer">alphaXiv</a>
           <a href="https://x.com/jo86747664" target="_blank" rel="noopener noreferrer">X</a>
         </div>
-      </aside>
+      </div>
       <div class="proof-strip" aria-label="Selected shipped-work metrics">
         <div class="proof-cell">
           <strong>25.9% → 83.0%</strong>
@@ -177,7 +185,7 @@
             <h3>SQL Studio</h3>
             <p class="case-sub">Applied AI Intern, Planning MIS Department, Federal Bank, Aluva, Kerala · Apr to May 2026</p>
           </div>
-          <span class="pill">Proof of concept</span>
+          <span class="pill pill-compact">Proof of concept</span>
         </div>
         <div class="metrics">
           <div class="metric">
@@ -193,46 +201,56 @@
             <span>Projected annual team time saved (calculated projection, not realised savings)</span>
           </div>
         </div>
-        <div class="diagram-wrap">
-          <div class="diagram-caption">
-            <span>Fig. 01 · NL2SQL retrieval flow</span>
-            <span>Select a stage</span>
+        <div class="sandbox" id="sqlSandbox" data-sandbox="sql">
+          <div class="sandbox-head">
+            <span class="kicker">Interactive NL2SQL sandbox</span>
+            <p>Illustrative demo queries modeling the schema-grounding workflow. These are not proprietary Federal Bank questions or live schema extracts.</p>
           </div>
-          <svg class="sys-diagram" data-diagram viewBox="0 0 920 168" role="img" aria-labelledby="sql-diagram-title sql-diagram-desc">
-            <title id="sql-diagram-title">SQL Studio hybrid RAG flow</title>
-            <desc id="sql-diagram-desc">A business question is grounded in validated Finacle schema context, retrieved with hybrid RAG, turned into SQL, then checked against analyst-written queries.</desc>
-            <path class="edge" d="M168 84 H196"></path>
-            <path class="edge" d="M348 84 H376"></path>
-            <path class="edge" d="M528 84 H556"></path>
-            <path class="edge" d="M708 84 H736"></path>
-            <g class="node" data-note="The Planning MIS team needed a faster way to locate the right tables and columns for internal business SQL queries.">
-              <rect x="16" y="36" width="152" height="96"></rect>
-              <text x="32" y="74">Question</text>
-              <text class="sub" x="32" y="96">Business SQL need</text>
-            </g>
-            <g class="node" data-note="Structured schema context covered 168 validated Finacle tables and 6,000 columns inside a 900+ table, 60,000+ column environment.">
-              <rect x="196" y="36" width="152" height="96"></rect>
-              <text x="212" y="74">Schema context</text>
-              <text class="sub" x="212" y="96">168 tables · 6,000 cols</text>
-            </g>
-            <g class="node" data-note="SQL Studio is a hybrid retrieval-augmented generation natural-language-to-SQL proof of concept built from scratch with the Planning MIS team.">
-              <rect x="376" y="36" width="152" height="96"></rect>
-              <text x="392" y="74">Hybrid RAG</text>
-              <text class="sub" x="392" y="96">Ground the query</text>
-            </g>
-            <g class="node" data-note="The system generates SQL intended to run cleanly and return the same result set as an analyst-written query.">
-              <rect x="556" y="36" width="152" height="96"></rect>
-              <text x="572" y="74">SQL generation</text>
-              <text class="sub" x="572" y="96">Executable query</text>
-            </g>
-            <g class="node" data-note="Execution accuracy measures whether generated SQL runs cleanly and returns the exact result set of an analyst-written query. It rose from 25.9% to 83.0% on a 1,000-query benchmark.">
-              <rect x="736" y="36" width="168" height="96"></rect>
-              <text x="752" y="74">Execution check</text>
-              <text class="sub" x="752" y="96">1,000-query benchmark</text>
-            </g>
-          </svg>
-          <p class="diagram-note" data-diagram-note>Poorly structured schema metadata made it slow to locate the right tables and columns for internal business SQL queries.</p>
+          <div class="query-row" role="list">
+            <button class="query-chip is-active" type="button" data-sql-query="tables">Which validated tables are in the grounded catalog?</button>
+            <button class="query-chip" type="button" data-sql-query="joins">Which join relationships support this MIS lookup?</button>
+            <button class="query-chip" type="button" data-sql-query="decode">Which decode mappings clarify a coded column?</button>
+          </div>
+          <ol class="pipeline" aria-label="SQL Studio workflow stages">
+            <li class="is-active" data-stage="schema">1. Schema retrieval</li>
+            <li data-stage="rag">2. Hybrid RAG grounding</li>
+            <li data-stage="sql">3. Generated SQL</li>
+            <li data-stage="check">4. Execution check</li>
+          </ol>
+          <div class="sandbox-grid">
+            <div class="schema-view" id="schemaView">
+              <h4>Matched catalog context</h4>
+              <ul>
+                <li data-match="tables joins decode"><strong>168 table descriptions</strong><span>Validated catalog entries</span></li>
+                <li data-match="joins"><strong>35 join relationships</strong><span>Join logic for mapping</span></li>
+                <li data-match="decode"><strong>6,284 decode mappings</strong><span>Coded-value clarification</span></li>
+                <li data-match="tables joins decode"><strong>105 pattern templates</strong><span>Quality-control workflows</span></li>
+                <li data-match="tables"><strong>6,000 columns</strong><span>Validated inside the Finacle environment</span></li>
+              </ul>
+            </div>
+            <div class="sql-view">
+              <h4>Grounded SQL reveal</h4>
+              <pre id="sqlOutput"><code>SELECT table_name, column_count
+FROM validated_catalog
+WHERE table_count = 168;</code></pre>
+              <p class="check-state" id="sqlCheck">Execution check: generated SQL is compared with an analyst-written result set.</p>
+            </div>
+          </div>
         </div>
+        <figure class="bench-chart" id="benchChart" aria-labelledby="benchTitle">
+          <figcaption id="benchTitle">1,000-query execution accuracy after schema engineering</figcaption>
+          <div class="bench-row">
+            <span>Baseline</span>
+            <div class="bench-track"><i style="--w:25.9%"></i></div>
+            <strong>25.9%</strong>
+          </div>
+          <div class="bench-row">
+            <span>Validated schema</span>
+            <div class="bench-track"><i class="is-gold" style="--w:83%"></i></div>
+            <strong>83.0%</strong>
+          </div>
+          <p>Poorly structured metadata versus validated schema context. Execution accuracy measures whether generated SQL runs cleanly and returns the exact result set of an analyst-written query.</p>
+        </figure>
         <div class="case-grid">
           <section class="case-block">
             <h4>Problem</h4>
@@ -276,51 +294,26 @@
         <h3>FinSight India</h3>
         <p class="project-tagline">Agentic financial research assistant for Indian corporate filings and RBI circulars.</p>
         <p class="project-summary">Retrieves evidence across Indian company annual reports and Reserve Bank of India circulars by fusing dense semantic embeddings with BM25 lexical search via Reciprocal Rank Fusion, streaming answers with inline page-level citations.</p>
-        <div class="diagram-wrap">
-          <div class="diagram-caption">
-            <span>Fig. 02 · Hybrid retrieval</span>
-            <span>Select a stage</span>
+        <div class="sandbox" id="finsightSandbox" data-sandbox="finsight">
+          <div class="sandbox-head">
+            <span class="kicker">Interactive citation sandbox</span>
+            <p>Illustrative demo prompts for the hybrid retrieval workflow. Scores and excerpts are demonstration values, not live filing results.</p>
           </div>
-          <svg class="sys-diagram" data-diagram viewBox="0 0 920 220" role="img" aria-labelledby="fs-diagram-title fs-diagram-desc">
-            <title id="fs-diagram-title">FinSight India hybrid retrieval flow</title>
-            <desc id="fs-diagram-desc">Annual reports and RBI circulars feed dense ChromaDB search and BM25 lexical search, which are fused with Reciprocal Rank Fusion before cited generation.</desc>
-            <path class="edge" d="M196 70 H250 V110 H292"></path>
-            <path class="edge" d="M196 150 H250 V110 H292"></path>
-            <path class="edge" d="M444 70 H500 V110 H542"></path>
-            <path class="edge" d="M444 150 H500 V110 H542"></path>
-            <path class="edge" d="M694 110 H736"></path>
-            <g class="node" data-note="The corpus is Indian company annual reports and Reserve Bank of India circulars.">
-              <rect x="16" y="40" width="180" height="60"></rect>
-              <text x="32" y="66">Annual reports</text>
-              <text class="sub" x="32" y="84">Company filings</text>
-            </g>
-            <g class="node" data-note="RBI regulatory circulars sit beside company filings so retrieval can cover both commercial and regulatory questions.">
-              <rect x="16" y="120" width="180" height="60"></rect>
-              <text x="32" y="146">RBI circulars</text>
-              <text class="sub" x="32" y="164">Regulatory corpus</text>
-            </g>
-            <g class="node" data-note="Dense semantic search uses ChromaDB to recover conceptual matches across the filings.">
-              <rect x="292" y="40" width="152" height="60"></rect>
-              <text x="308" y="66">Dense search</text>
-              <text class="sub" x="308" y="84">ChromaDB</text>
-            </g>
-            <g class="node" data-note="BM25 keyword retrieval preserves exact financial figures that dense search can miss.">
-              <rect x="292" y="120" width="152" height="60"></rect>
-              <text x="308" y="146">Lexical search</text>
-              <text class="sub" x="308" y="164">BM25</text>
-            </g>
-            <g class="node" data-note="Reciprocal Rank Fusion combines the dense and lexical rankings so exact figures and conceptual matches both survive.">
-              <rect x="542" y="80" width="152" height="60"></rect>
-              <text x="558" y="106">Rank fusion</text>
-              <text class="sub" x="558" y="124">RRF</text>
-            </g>
-            <g class="node" data-note="Answers stream with inline citations linked back to exact source pages. The resume also records Groq Llama 3.3 70B in the stack.">
-              <rect x="736" y="80" width="168" height="60"></rect>
-              <text x="752" y="106">Cited answer</text>
-              <text class="sub" x="752" y="124">Page-level sources</text>
-            </g>
-          </svg>
-          <p class="diagram-note" data-diagram-note>Hybrid retrieval keeps exact financial figures alongside conceptual matches, then cites the source page.</p>
+          <div class="query-row">
+            <button class="query-chip is-active" type="button" data-fs-query="report">Where does an annual report discuss credit risk?</button>
+            <button class="query-chip" type="button" data-fs-query="rbi">Which RBI circular passage matches this regulatory question?</button>
+            <button class="query-chip" type="button" data-fs-query="figure">Find the page that carries this exact reported figure.</button>
+          </div>
+          <div class="retrieval-meters" id="retrievalMeters">
+            <div><span>BM25 lexical</span><b data-meter="bm25">0.82</b><i style="--w:82%"></i></div>
+            <div><span>Semantic / ChromaDB</span><b data-meter="dense">0.76</b><i style="--w:76%"></i></div>
+            <div><span>Reciprocal Rank Fusion</span><b data-meter="rrf">0.88</b><i style="--w:88%"></i></div>
+          </div>
+          <div class="cite-row" id="citeRow">
+            <button class="cite-chip is-active" type="button" data-cite="0">Annual report · p. 42</button>
+            <button class="cite-chip" type="button" data-cite="1">Annual report · p. 87</button>
+          </div>
+          <blockquote class="cite-preview" id="citePreview">Illustrative excerpt: the retrieved annual-report passage is returned with a page-level citation so the reader can open the source page.</blockquote>
         </div>
         <div class="link-row">
           <a class="inline-link" href="https://github.com/somebeing2/finsight-india" target="_blank" rel="noopener noreferrer">Source code</a>
@@ -908,6 +901,6 @@
   <footer class="site-footer">
     Kevin Joseph · Business analytics and applied AI · Bengaluru
   </footer>
-  <script src="script.js?v=20261223b" defer></script>
+  <script src="script.js?v=20261223h" defer></script>
 </body>
 </html>
