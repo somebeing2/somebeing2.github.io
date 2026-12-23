@@ -1,11 +1,15 @@
-# Kevin Joseph: Working Draft
+# Kevin Joseph
 
-Static GitHub Pages portfolio for Kevin Joseph, presented as a tactile bound book and bookshelf titled **Kevin Joseph: Working Draft**. Built with plain HTML, CSS, and vanilla JavaScript — no build step, backend, API keys, or CDN runtime dependencies.
+Static GitHub Pages portfolio for Kevin Joseph. Business analytics and applied AI for BFSI.
 
-## Structure & Editing
-All editable portfolio content lives in `data/content.json`. Presentation lives under `css/` (`tokens.css`, `base.css`, `book.css`, `scroll.css`, `components.css`); behavior lives under `js/` (`data.js`, `router.js`, `book.js`, `scroll.js`, `quickview.js`, `search.js`, `theme.js`).
+Built with plain HTML, CSS, and vanilla JavaScript. No build step, backend, API keys, or CDN runtime dependencies. The full portfolio is rendered directly in `index.html`, so it loads without JavaScript and remains readable to recruiters and crawlers.
 
-- **Desktop (>1024px):** Tactile bound-folio book view with hash-routed chapters (`#home`, `#preface`, `#work`, `#experience`, `#education`, `#recognition`, `#shelf`), named Previous/Next chapter turning, keyboard arrow navigation, Quick view, and Dark/Light mode.
-- **Mobile (≤1024px) & Reduced Motion:** Full vertical reading mode starting with the Cover and Contact hero, followed by a sticky chapter jump bar and all chapters.
+## Structure
+- `index.html`: metadata, analytics, and the complete static portfolio.
+- `style.css`: sharp-dark editorial styles and self-hosted fonts.
+- `script.js`: progressive enhancement only (section indicator, copy email, diagram notes, library filter, mobile menu).
+- `data/content.json`: structured source of the same facts used on the page.
+- `assets/`: certificates, VyaparVoice evidence, architecture diagram, and fonts.
+- `Kevin_Joseph_Resume_2026.pdf`: current resume.
 
-Preview locally with `python3 -m http.server 8000` and open `http://localhost:8000`. Run `python3 check.py` and bump `?v=` query strings whenever CSS, JS, or `content.json` changes. See `AGENTS.md` for the full JSON schema and editing rules.
+Preview locally with `python3 -m http.server 8000` and open `http://localhost:8000`. Run `python3 check.py` and `node --check script.js` before publishing. Bump `?v=` query strings whenever CSS or JS changes.
