@@ -4,18 +4,38 @@
 
   const nav = document.getElementById("nav");
   const menu = document.getElementById("menuToggle");
+  const closeMenu = () => {
+    if (!nav || !menu) return;
+    nav.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+    menu.textContent = "Menu";
+    document.getElementById("navBackdrop")?.remove();
+  };
+  const openMenu = () => {
+    if (!nav || !menu) return;
+    nav.classList.add("open");
+    menu.setAttribute("aria-expanded", "true");
+    menu.textContent = "Close";
+    if (!document.getElementById("navBackdrop")) {
+      const backdrop = document.createElement("button");
+      backdrop.id = "navBackdrop";
+      backdrop.className = "nav-backdrop";
+      backdrop.type = "button";
+      backdrop.setAttribute("aria-label", "Close navigation");
+      backdrop.addEventListener("click", closeMenu);
+      document.body.appendChild(backdrop);
+    }
+  };
   if (nav && menu) {
     menu.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      menu.setAttribute("aria-expanded", String(open));
-      menu.textContent = open ? "Close" : "Menu";
+      if (nav.classList.contains("open")) closeMenu();
+      else openMenu();
     });
     nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menu.setAttribute("aria-expanded", "false");
-        menu.textContent = "Menu";
-      });
+      link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
     });
   }
 
