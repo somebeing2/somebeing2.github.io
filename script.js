@@ -234,18 +234,51 @@
     });
   });
 
-  const reveals = [...document.querySelectorAll(".section, .case, .project, .role-card, .edu-card, .rec-card")];
+  const reveals = [...document.querySelectorAll(".section-head, .case, .project, .role-card, .edu-card, .cert-card, .rec-card, .sandbox, .contact-panel, .side-bar")];
+  const revealEl = (el) => {
+    if (el) el.classList.add("is-in");
+  };
+  const revealTree = (root) => {
+    if (!root) return;
+    if (root.classList.contains("reveal")) revealEl(root);
+    root.querySelectorAll(".reveal").forEach(revealEl);
+  };
+  const revealVisible = () => {
+    document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) revealEl(el);
+    });
+  };
+  const revealHash = () => {
+    const id = (location.hash || "").replace("#", "");
+    if (!id) {
+      revealVisible();
+      return;
+    }
+    const target = document.getElementById(id);
+    const section = target ? (target.closest("section") || target) : null;
+    revealTree(section);
+    revealVisible();
+  };
   reveals.forEach((el) => el.classList.add("reveal"));
   if ("IntersectionObserver" in window && !reduceMotion) {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("is-in");
+        if (entry.isIntersecting) revealEl(entry.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: "120px 0px 120px 0px" });
     reveals.forEach((el) => revealObserver.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add("is-in"));
+    reveals.forEach(revealEl);
   }
+  revealHash();
+  window.addEventListener("hashchange", () => {
+    revealHash();
+    setTimeout(revealHash, 80);
+  });
+  window.addEventListener("load", revealHash);
+  window.addEventListener("scroll", revealVisible, { passive: true });
+  window.addEventListener("resize", revealVisible);
 
   const ambient = document.getElementById("ambientCanvas");
   if (ambient) {
