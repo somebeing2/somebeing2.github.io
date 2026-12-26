@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add("has-js");</script>
   <meta name="theme-color" content="#0b0c0e">
   <meta name="description" content="Kevin Joseph builds business analytics and applied AI systems for BFSI: SQL Studio at Federal Bank, FinSight India, and browser-native analytics tooling.">
   <title>Kevin Joseph · Business Analytics and Applied AI</title>
@@ -26,7 +27,7 @@
   <meta name="twitter:image:alt" content="Kevin Joseph. Bridging business, data and technology.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kevin Joseph","jobTitle":"MBA Candidate in Business Analytics","url":"https://somebeing2.github.io/","sameAs":["https://www.linkedin.com/in/kevin-joseph-in/","https://github.com/somebeing2","https://unstop.com/u/kevinjos5033","https://unstop.com/awards/u/kevin-joseph-4446196/2026"]}</script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="2df13d9d-c653-4270-991f-da9254936a3a"></script>
-  <link rel="stylesheet" href="style.css?v=20261226a">
+  <link rel="stylesheet" href="style.css?v=20261226b">
 </head>
 <body>
   <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
@@ -47,6 +48,17 @@
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Section links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#shelf">Shelf</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </noscript>
 
   <main id="main-content" tabindex="-1">
     <div class="legacy-anchors" hidden>
@@ -354,7 +366,7 @@ WHERE table_count = 168;</code></pre>
         <div class="diagram-wrap">
           <div class="diagram-caption">
             <span>Fig. 03 · Client-side analytics path</span>
-            <span>Select a stage</span>
+            <span class="diagram-swipe">Swipe diagram →</span>
           </div>
           <svg class="sys-diagram" data-diagram viewBox="0 0 920 200" role="img" aria-labelledby="arch-diagram-title arch-diagram-desc">
             <title id="arch-diagram-title">Architect IDE client-side pipeline</title>
@@ -466,8 +478,10 @@ WHERE table_count = 168;</code></pre>
                 <figcaption>Recommendation rationale, eligibility funnel, and cashback safeguards.</figcaption>
               </figure>
               <figure class="wide">
-                <img src="assets/vyaparvoice-architecture.svg" alt="VyaparVoice architecture diagram separating merchant experience, FastAPI orchestration, deterministic decision engine, AI language services, SQLite and integrity controls" loading="lazy">
-                <figcaption>Layered architecture keeping financial calculations and campaign state deterministic.</figcaption>
+                <a href="assets/vyaparvoice-architecture.svg" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/vyaparvoice-architecture.svg" alt="VyaparVoice architecture diagram separating merchant experience, FastAPI orchestration, deterministic decision engine, AI language services, SQLite and integrity controls" loading="lazy">
+                </a>
+                <figcaption>Layered architecture keeping financial calculations and campaign state deterministic. Tap to open full-size diagram.</figcaption>
               </figure>
             </div>
             <div class="detail-note">
@@ -919,6 +933,6 @@ WHERE table_count = 168;</code></pre>
   <footer class="site-footer">
     Kevin Joseph · Business analytics and applied AI · Bengaluru
   </footer>
-  <script src="script.js?v=20261224a" defer></script>
+  <script src="script.js?v=20261226b" defer></script>
 </body>
 </html>

@@ -69,6 +69,11 @@ html {
   background: var(--bg);
   color: var(--muted);
 }
+section[id],
+.section-head,
+article[id] {
+  scroll-margin-top: calc(var(--header) + 16px);
+}
 
 body {
   margin: 0;
@@ -1034,8 +1039,8 @@ details.deep[open] > summary::before { content: "− "; }
     border-bottom: 1px solid var(--line-strong);
     box-shadow: 0 22px 40px rgba(0, 0, 0, 0.72);
   }
-  .diagram-caption::after {
-    content: "Swipe sideways";
+  .diagram-swipe {
+    display: inline;
     color: var(--accent);
   }
   .site-nav.open a {
@@ -1323,14 +1328,29 @@ main,
 }
 .spotlight:hover::before { opacity: 1; }
 
-.reveal {
+.has-js .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity .55s var(--ease), transform .55s var(--ease);
 }
-.reveal.is-in {
+.has-js .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+.diagram-swipe { display: none; }
+.noscript-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--line);
+  background: #0b0c0e;
+}
+.noscript-nav a {
+  color: #f4f0e8;
+  font: 12px var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .case,
@@ -1363,7 +1383,7 @@ main,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
+  .has-js .reveal,
   .bench-track i,
   .spotlight::before {
     transition: none !important;
@@ -1371,4 +1391,7 @@ main,
     transform: none;
   }
   .bench-chart .bench-track i { width: var(--w); }
+}
+@media (max-width: 980px) {
+  .has-js .noscript-nav { display: none; }
 }
