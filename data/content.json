@@ -510,15 +510,18 @@
       ],
       [
         "Siddhartha",
-        "Herman Hesse"
+        "Hermann Hesse",
+        "https://www.gutenberg.org/ebooks/2500"
       ],
       [
         "Book of Wise Sayings",
-        "W.A. Clouston"
+        "W. A. Clouston",
+        "https://www.gutenberg.org/ebooks/21130"
       ],
       [
         "Hacker Laws",
-        "Dave Kerr"
+        "Dave Kerr",
+        "https://github.com/dwmkerr/hacker-laws"
       ],
       [
         "Man's Search for Meaning",
@@ -532,35 +535,46 @@
     "selectedReading": [
       {
         "title": "The Art of War",
-        "type": "Book"
+        "type": "Book",
+        "author": "Sun Tzu",
+        "url": "https://www.gutenberg.org/ebooks/17405"
       },
       {
         "title": "The Little Prince",
-        "type": "Book"
+        "type": "Book",
+        "author": "Antoine de Saint-Exupéry"
       },
       {
         "title": "The Almanack of Naval Ravikant",
-        "type": "Book"
+        "type": "Book",
+        "author": "Eric Jorgenson",
+        "url": "https://www.navalmanack.com/"
       },
       {
         "title": "The Tao of Charlie Munger",
-        "type": "Book"
+        "type": "Book",
+        "author": "David Clark"
       },
       {
         "title": "Flowers for Algernon",
-        "type": "Book"
+        "type": "Book",
+        "author": "Daniel Keyes"
       },
       {
         "title": "Farnam Street Articles",
-        "type": "Article"
+        "type": "Article",
+        "url": "https://fs.blog/"
       },
       {
         "title": "Morgan Housel's Articles on Collab Fund Blog",
-        "type": "Article"
+        "type": "Article",
+        "url": "https://collabfund.com/blog/authors/morgan/"
       },
       {
         "title": "The Usefulness of Useless Knowledge",
-        "type": "Article"
+        "type": "Article",
+        "author": "Abraham Flexner",
+        "url": "https://www.ias.edu/ideas/usefulness-useless-knowledge"
       }
     ],
     "books": [
@@ -594,11 +608,13 @@
       ],
       [
         "As a Man Thinketh",
-        "James Allen"
+        "James Allen",
+        "https://www.gutenberg.org/ebooks/4507"
       ],
       [
-        "Seneca: On the Shortness of Life",
-        "Seneca"
+        "On the Shortness of Life",
+        "Seneca",
+        "https://standardebooks.org/ebooks/seneca/dialogues/aubrey-stewart/text/on-the-shortness-of-life"
       ],
       [
         "You Are Too Good To Feel This Bad",
@@ -625,12 +641,12 @@
       ],
       [
         "Siddhartha",
-        "Herman Hesse",
+        "Hermann Hesse",
         "https://www.gutenberg.org/ebooks/2500"
       ],
       [
         "Even A Stone Buddha Can Talk",
-        ""
+        "David Galef"
       ],
       [
         "Even Monkeys Fall From Trees",
@@ -638,7 +654,7 @@
       ],
       [
         "The Little Prince",
-        ""
+        "Antoine de Saint-Exupéry"
       ],
       [
         "Excellent Advice for Living",
@@ -650,7 +666,7 @@
       ],
       [
         "The Almanack of Naval Ravikant",
-        "",
+        "Eric Jorgenson",
         "https://www.navalmanack.com/"
       ],
       [
@@ -659,7 +675,7 @@
       ],
       [
         "The Tao of Charlie Munger",
-        ""
+        "David Clark"
       ],
       [
         "Flowers for Algernon",
@@ -667,7 +683,7 @@
       ],
       [
         "Ikigai",
-        "Hector Garcia and Francisca Miralles"
+        "Héctor García and Francesc Miralles"
       ],
       [
         "Japanese Proverbs",
@@ -703,7 +719,7 @@
       ],
       [
         "Dance First. Think Later",
-        "Kathryn and Ross Petras"
+        "Kathryn Petras and Ross Petras"
       ],
       [
         "Do Epic Shit",
@@ -711,7 +727,7 @@
       ],
       [
         "It Always Seems Impossible Until It Is Done",
-        "Kathryn and Ross Petras"
+        "Kathryn Petras and Ross Petras"
       ],
       [
         "Winning Long Term Games",
@@ -743,7 +759,8 @@
       ],
       [
         "Book of Wise Sayings",
-        "W.A. Clouston"
+        "W. A. Clouston",
+        "https://www.gutenberg.org/ebooks/21130"
       ],
       [
         "Chanakya Neeti",
@@ -760,7 +777,8 @@
       ],
       [
         "Transform Your Habits",
-        "James Clear"
+        "James Clear",
+        "https://jamesclear.com/habits"
       ],
       [
         "The Stoicism Book of Quotes",
@@ -776,15 +794,18 @@
       ],
       [
         "Enchiridion",
-        "Epictetus"
+        "Epictetus",
+        "https://www.gutenberg.org/ebooks/45109"
       ],
       [
         "Great Astronomers: Galileo Galilei",
-        "Sir Robert S. Ball"
+        "Sir Robert S. Ball",
+        "https://www.gutenberg.org/ebooks/2298"
       ],
       [
         "Seven Pillars of Wisdom",
-        "T.E. Lawrence"
+        "T. E. Lawrence",
+        "https://www.gutenberg.org/ebooks/79877"
       ],
       [
         "Same as Ever",
@@ -804,7 +825,8 @@
       ],
       [
         "Advice on Upskilling",
-        "Justin Skycak"
+        "Justin Skycak",
+        "https://www.justinmath.com/advice-on-upskilling/"
       ],
       [
         "Two Thoughts",
@@ -816,43 +838,44 @@
       ],
       [
         "How to Lie with Statistics",
-        ""
+        "Darrell Huff"
       ],
       [
         "The Art of Spending Money",
-        ""
+        "Morgan Housel"
       ],
       [
         "Complete Works of Sherlock Holmes",
-        ""
+        "Arthur Conan Doyle",
+        "https://standardebooks.org/collections/sherlock-holmes"
       ],
       [
         "Mindset",
-        ""
+        "Carol S. Dweck"
       ],
       [
         "The Concise 33 Strategies of War",
-        ""
+        "Robert Greene"
       ],
       [
         "Tribes",
-        ""
+        "Seth Godin"
       ],
       [
         "The Monk Who Sold His Ferrari",
-        ""
+        "Robin Sharma"
       ],
       [
         "The Maze Runner",
-        ""
+        "James Dashner"
       ],
       [
         "Lord of the Mysteries",
-        ""
+        "Cuttlefish That Loves Diving"
       ],
       [
         "The Bed of Procrustes",
-        ""
+        "Nassim Nicholas Taleb"
       ]
     ],
     "articles": [
@@ -860,66 +883,90 @@
         "Farnam Street Articles",
         "https://fs.blog/"
       ],
-      "Morgan Housel's Articles on Collab Fund Blog",
+      [
+        "Morgan Housel's Articles on Collab Fund Blog",
+        "https://collabfund.com/blog/authors/morgan/"
+      ],
       [
         "The Usefulness of Useless Knowledge",
+        "Abraham Flexner",
         "https://www.ias.edu/ideas/usefulness-useless-knowledge"
       ],
-      "The Real Lessons from Kodak's Decline",
+      [
+        "The Real Lessons from Kodak's Decline",
+        "Willy Shih",
+        "https://sloanreview.mit.edu/article/the-real-lessons-from-kodaks-decline/"
+      ],
       [
         "Searching for Outliers",
+        "Ben Kuhn",
         "https://www.benkuhn.net/outliers/"
       ],
-      "Mathematics without Mathematicians",
+      [
+        "Mathematics without Mathematicians",
+        "Fernando Borretti",
+        "https://borretti.me/article/mathematics-without-mathematicians"
+      ],
       [
         "RAG is Dead and So is Email Search",
+        "Nicholas Richu",
         "https://nickrichu.me/posts/rag-is-dead-and-so-is-email-search/"
       ],
       [
         "RAG Strategies: Hypothetical Questions (HyDE)",
+        "Luka Panic",
         "https://pixion.co/blog/rag-strategies-hypothetical-questions-hyde"
       ],
       [
         "RAG Strategies: Hierarchical Index Retrieval",
+        "Franjo Mindek",
         "https://pixion.co/blog/rag-strategies-hierarchical-index-retrieval"
       ],
       [
         "Bag of Words: Text Representation",
+        "Michael Brenndoerfer",
         "https://mbrenndoerfer.com/writing/bag-of-words-text-representation"
       ],
       [
         "N-Grams, Bigrams, and Trigrams",
+        "Michael Brenndoerfer",
         "https://mbrenndoerfer.com/writing/n-grams-bigrams-trigrams-text-representation-nlp"
       ],
       [
         "Fast",
+        "Patrick Collison",
         "https://patrickcollison.com/fast"
       ],
       [
         "The Instinct Behind Instinct",
+        "Kush Thakker and Tharun Anandh",
         "https://www.brace.so/blog/the-instinct-behind-instinct"
       ],
       [
         "Belief Capital",
+        "Aadil",
         "https://x.com/aadilpickle/status/2127697570625454325"
       ]
     ],
     "others": [
       [
         "Little Girls Wiser Than Men",
-        "Leo Tolstoy"
+        "Leo Tolstoy",
+        "https://en.wikisource.org/wiki/Twenty-three_Tales/Little_Girls_Wiser_Than_Men"
       ],
       [
         "Tao of Seneca",
-        "compiled by Tim Ferriss et al."
+        "Tim Ferriss",
+        "https://tim.blog/2017/07/06/tao-of-seneca/"
       ],
       [
         "Nobody Wants to Study, Everybody Wants to Learn",
-        "Sidu Ponnappa"
+        "Sidu Ponnappa",
+        "https://docs.google.com/presentation/d/1JwJJdcXLF7vtb64x5XiLVn33nSNk_H9sNwA9gwPDOT8/edit?usp=sharing"
       ],
       [
         "100 Mental Models (Preview and Quotes)",
-        ""
+        "Wisdom Theory"
       ]
     ]
   }

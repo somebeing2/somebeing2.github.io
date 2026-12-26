@@ -867,10 +867,21 @@ details.deep[open] > summary::before { content: "− "; }
   list-style: none;
 }
 .shelf-list li {
+  display: grid;
+  gap: 4px;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
+}
+.shelf-title {
   font: 1.2rem/1.3 var(--serif);
+}
+.shelf-author,
+.reading-copy em {
+  display: block;
+  color: var(--soft);
+  font: 12px/1.4 var(--sans);
+  font-style: normal;
 }
 .reading-grid {
   display: grid;
@@ -882,12 +893,18 @@ details.deep[open] > summary::before { content: "− "; }
 .reading-grid li {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
   border: 1px solid var(--line);
   background: var(--bg-raise);
   color: var(--ink);
 }
+.reading-copy {
+  display: grid;
+  gap: 4px;
+}
+.reading-copy .shelf-title { font-size: 1.05rem; }
 .reading-grid small {
   font: 10px var(--mono);
   letter-spacing: .08em;
