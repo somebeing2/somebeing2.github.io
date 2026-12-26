@@ -811,8 +811,48 @@
         "Jim O'Shaughnessy and Vatsal Kaushik"
       ],
       [
-        "RAG Made Simple: The Complete Visual Guide to Retrival Augumented Generation(Super Ai Engineering Series)",
+        "RAG Made Simple: The Complete Visual Guide to Retrieval-Augmented Generation (Super AI Engineering Series)",
         "Nir Diamant"
+      ],
+      [
+        "How to Lie with Statistics",
+        ""
+      ],
+      [
+        "The Art of Spending Money",
+        ""
+      ],
+      [
+        "Complete Works of Sherlock Holmes",
+        ""
+      ],
+      [
+        "Mindset",
+        ""
+      ],
+      [
+        "The Concise 33 Strategies of War",
+        ""
+      ],
+      [
+        "Tribes",
+        ""
+      ],
+      [
+        "The Monk Who Sold His Ferrari",
+        ""
+      ],
+      [
+        "The Maze Runner",
+        ""
+      ],
+      [
+        "Lord of the Mysteries",
+        ""
+      ],
+      [
+        "The Bed of Procrustes",
+        ""
       ]
     ],
     "articles": [
@@ -826,8 +866,43 @@
         "https://www.ias.edu/ideas/usefulness-useless-knowledge"
       ],
       "The Real Lessons from Kodak's Decline",
-      "Searching for Outliers",
-      "Mathematics without Mathematicians"
+      [
+        "Searching for Outliers",
+        "https://www.benkuhn.net/outliers/"
+      ],
+      "Mathematics without Mathematicians",
+      [
+        "RAG is Dead and So is Email Search",
+        "https://nickrichu.me/posts/rag-is-dead-and-so-is-email-search/"
+      ],
+      [
+        "RAG Strategies: Hypothetical Questions (HyDE)",
+        "https://pixion.co/blog/rag-strategies-hypothetical-questions-hyde"
+      ],
+      [
+        "RAG Strategies: Hierarchical Index Retrieval",
+        "https://pixion.co/blog/rag-strategies-hierarchical-index-retrieval"
+      ],
+      [
+        "Bag of Words: Text Representation",
+        "https://mbrenndoerfer.com/writing/bag-of-words-text-representation"
+      ],
+      [
+        "N-Grams, Bigrams, and Trigrams",
+        "https://mbrenndoerfer.com/writing/n-grams-bigrams-trigrams-text-representation-nlp"
+      ],
+      [
+        "Fast",
+        "https://patrickcollison.com/fast"
+      ],
+      [
+        "The Instinct Behind Instinct",
+        "https://www.brace.so/blog/the-instinct-behind-instinct"
+      ],
+      [
+        "Belief Capital",
+        "https://x.com/aadilpickle/status/2127697570625454325"
+      ]
     ],
     "others": [
       [
