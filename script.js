@@ -39,6 +39,43 @@
     });
   }
 
+  const ASK_BASE = "Read https://somebeing2.github.io/agents.md and assess whether Kevin Joseph fits the role or problem I describe. Be direct and honest. Call out what he has built that transfers, what he has not done yet, and 2-3 interview questions.";
+  const askProblem = document.getElementById("askProblem");
+  const askPreview = document.getElementById("askPreview");
+  const askChatGPT = document.getElementById("askChatGPT");
+  const askClaude = document.getElementById("askClaude");
+  const askGrok = document.getElementById("askGrok");
+  const copyAsk = document.getElementById("copyAskPrompt");
+  const buildAskPrompt = () => {
+    const extra = (askProblem?.value || "").trim();
+    return extra ? `${ASK_BASE}\n\nRole or problem:\n${extra}` : ASK_BASE;
+  };
+  const syncAskPrompt = () => {
+    const prompt = buildAskPrompt();
+    if (askPreview) askPreview.textContent = prompt;
+    const encoded = encodeURIComponent(prompt);
+    if (askChatGPT) askChatGPT.href = `https://chatgpt.com/?q=${encoded}`;
+    if (askClaude) askClaude.href = `https://claude.ai/new?q=${encoded}`;
+    if (askGrok) askGrok.href = `https://grok.com/?q=${encoded}`;
+  };
+  if (askProblem) {
+    askProblem.addEventListener("input", syncAskPrompt);
+    syncAskPrompt();
+  }
+  if (copyAsk) {
+    copyAsk.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildAskPrompt());
+        copyAsk.textContent = "Copied";
+        setTimeout(() => {
+          copyAsk.textContent = "Copy prompt";
+        }, 1600);
+      } catch (err) {
+        copyAsk.textContent = "Copy failed";
+      }
+    });
+  }
+
   const copyBtn = document.getElementById("copyEmail");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
@@ -234,7 +271,7 @@
     });
   });
 
-  const reveals = [...document.querySelectorAll(".section-head, .case, .project, .role-card, .edu-card, .cert-card, .rec-card, .sandbox, .contact-panel, .side-bar")];
+  const reveals = [...document.querySelectorAll(".section-head, .case, .project, .role-card, .edu-card, .cert-card, .rec-card, .sandbox, .contact-panel, .ask-panel, .side-bar")];
   const revealEl = (el) => {
     if (el) el.classList.add("is-in");
   };
